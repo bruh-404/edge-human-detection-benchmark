@@ -61,16 +61,21 @@ def match_predictions(gt_boxes, preds, conf_thr=0.25):
 
 def draw_panel(ax, img_arr, boxes_info, title, is_gt=False):
     ax.imshow(img_arr)
-    ax.set_title(title, fontsize=8.4, fontweight="bold", pad=4)
+    ax.set_title(title, fontsize=8.5, fontweight="bold", pad=10)
     ax.axis("off")
     h, w = img_arr.shape[:2]
     lw = max(1.4, min(2.4, w / 360.0))
+    top_margin = max(16.0, h * 0.045)
     if is_gt:
         for bx, by, bw, bh in boxes_info:
             rect = patches.Rectangle((bx, by), bw, bh, linewidth=lw, edgecolor="#22C55E", facecolor="none")
             ax.add_patch(rect)
+            inside = by < top_margin
+            ty = by + 2 if inside else by - 2
+            va = "top" if inside else "bottom"
             ax.text(
-                bx, max(2, by - 3), "GT", color="white", fontsize=6.5, fontweight="bold",
+                max(2, bx), ty, "GT", color="white", fontsize=6.4, fontweight="bold",
+                va=va, clip_on=True,
                 bbox=dict(facecolor="#16A34A", edgecolor="none", pad=1.0, alpha=0.85),
             )
     else:
@@ -79,8 +84,12 @@ def draw_panel(ax, img_arr, boxes_info, title, is_gt=False):
             lbl = f"TP {sc:.2f}" if is_tp else f"FP {sc:.2f}"
             rect = patches.Rectangle((bx, by), bw, bh, linewidth=lw, edgecolor=col, facecolor="none")
             ax.add_patch(rect)
+            inside = by < top_margin
+            ty = by + 2 if inside else by - 2
+            va = "top" if inside else "bottom"
             ax.text(
-                bx, max(2, by - 3), lbl, color="white", fontsize=6.2, fontweight="bold",
+                max(2, bx), ty, lbl, color="white", fontsize=6.1, fontweight="bold",
+                va=va, clip_on=True,
                 bbox=dict(facecolor=col, edgecolor="none", pad=0.9, alpha=0.85),
             )
 
@@ -89,7 +98,7 @@ def render_comparison(img_meta, gt_boxes, model_specs, preds_map, out_stem, conf
     img_path = DATASET_DIR / "images" / "test" / img_meta["file_name"]
     img_arr = np.array(Image.open(img_path).convert("RGB"))
 
-    fig, axes = plt.subplots(2, 4, figsize=(13.6, 6.9), dpi=300)
+    fig, axes = plt.subplots(2, 4, figsize=(13.8, 7.8), dpi=300)
     draw_panel(
         axes[0, 0], img_arr, gt_boxes,
         f"Ground Truth ({img_meta['subset'].replace('_', ' ')})\nPersons: {len(gt_boxes)}",
@@ -113,9 +122,9 @@ def render_comparison(img_meta, gt_boxes, model_specs, preds_map, out_stem, conf
             f"{m_label} (Retrained, τ={conf_thr:.2f})\nTP: {r_tp} | FP: {r_fp} | FN: {r_fn}",
         )
 
-    plt.tight_layout(w_pad=0.6, h_pad=0.9)
-    fig.savefig(f"{out_stem}.pdf", bbox_inches="tight")
-    fig.savefig(f"{out_stem}.png", dpi=300, bbox_inches="tight")
+    plt.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.02, wspace=0.06, hspace=0.24)
+    fig.savefig(f"{out_stem}.pdf", bbox_inches="tight", pad_inches=0.12)
+    fig.savefig(f"{out_stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
