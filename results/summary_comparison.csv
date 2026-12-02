@@ -1,0 +1,7 @@
+model,pretrained_mAP50,retrained_mAP50,delta_mAP50,relative_gain_mAP50_pct,growth_ratio_mAP50,pretrained_mAP50_95,retrained_mAP50_95,delta_mAP50_95,retrained_F1_opt,retrained_opt_thr,best_jetson_fps,best_jetson_format,best_rpi4b_fps,best_rpi4b_format
+YOLOv5n,0.4678,0.6313,0.1635,34.95,1.35,0.2352,0.3274,0.0922,0.6304,0.197,14.2,TensorRT (.engine),2.8,SavedModel
+YOLOv8n,0.5373,0.6902,0.1529,28.46,1.28,0.3014,0.3971,0.0957,0.6874,0.182,14.11,TensorRT (.engine),3.16,OpenVINO
+YOLOv9t,0.597,0.7208,0.1238,20.74,1.21,0.3461,0.4278,0.0817,0.7192,0.162,12.78,TensorRT (.engine),2.47,OpenVINO
+YOLOv10n,0.5778,0.6856,0.1078,18.66,1.19,0.3284,0.4053,0.0769,0.6903,0.199,6.84,PyTorch (.pt),3.18,OpenVINO
+YOLO11n,0.5605,0.6637,0.1032,18.41,1.18,0.3195,0.3736,0.0541,0.6787,0.184,13.97,TensorRT (.engine),3.05,OpenVINO
+SSD-MobileNetV2,0.2751,0.5561,0.281,102.14,2.02,0.1098,0.2423,0.1325,0.5922,0.466,2.97,GraphDef (pb),3.77,GraphDef (pb)

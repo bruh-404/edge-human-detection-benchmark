@@ -1,0 +1,14 @@
+key,model,state,primary,num_classes,input_resolution,max_detections,parameters_exact,parameters_millions,gflops,file_size_bytes,file_size_mb_decimal,file_size_mib_binary,batch_size,epochs_total,best_epoch,optimizer_lr,mosaic
+yolov5n_pretrained,YOLOv5n,Pretrained,True,80,640x640,300,1867405,1.87,4.47,4062133,4.06,3.87,-,-,-,-,-
+yolov5n_retrained,YOLOv5n,Retrained,True,1,640x640,300,1760518,1.76,4.13,3912495,3.91,3.73,30,60,-,SGD (0.01),1.0
+yolov5nu_pretrained,YOLOv5nu,Pretrained,False,80,640x640,300,2649200,2.65,7.72,5562759,5.56,5.31,-,-,-,-,-
+yolov8n_pretrained,YOLOv8n,Pretrained,True,80,640x640,300,3151904,3.15,8.74,6549796,6.55,6.25,-,-,-,-,-
+yolov8n_retrained,YOLOv8n,Retrained,True,1,640x640,300,3005843,3.01,8.08,6253984,6.25,5.96,7,60,60,Auto (0.01),-
+yolov9t_pretrained,YOLOv9t,Pretrained,True,80,640x640,300,2094000,2.09,8.23,4969803,4.97,4.74,-,-,-,-,-
+yolov9t_retrained,YOLOv9t,Retrained,True,1,640x640,300,1970979,1.97,7.6,4646921,4.65,4.43,192,117,97,SGD (0.01),1.0
+yolov10n_pretrained,YOLOv10n,Pretrained,True,80,640x640,300,2299264,2.3,6.76,5860383,5.86,5.59,-,-,-,-,-
+yolov10n_retrained,YOLOv10n,Retrained,True,1,640x640,300,2265363,2.27,6.59,5766522,5.77,5.5,192,159,139,SGD (0.01),1.0
+yolo11n_pretrained,YOLO11n,Pretrained,True,80,640x640,300,2616248,2.62,6.54,5613764,5.61,5.35,-,-,-,-,-
+yolo11n_retrained,YOLO11n,Retrained,True,1,640x640,300,2582347,2.58,6.37,5489242,5.49,5.23,192,182,142,Auto (0.01),1.0
+ssd_mobilenet_v2_pretrained,SSD-MobileNetV2,Pretrained,True,80,300x300,10,6047647,6.05,1.55,24285024,24.29,23.16,-,-,-,-,-
+ssd_mobilenet_v2_retrained,SSD-MobileNetV2,Retrained,True,1,416x416,100,4592230,4.59,2.34,18488128,18.49,17.63,32,109,-,Momentum (0.07),-

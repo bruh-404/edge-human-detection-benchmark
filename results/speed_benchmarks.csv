@@ -1,0 +1,103 @@
+model,state,format,jetson_nano_fps,jetson_device,rpi4b_fps
+SSD_MobileNetV2,pretrained,TFLite,4.38,CPU,4.97
+SSD_MobileNetV2,pretrained,GraphDef (pb),4.53,CPU,5.1
+SSD_MobileNetV2,pretrained,ONNX,1.44,CPU,1.77
+SSD_MobileNetV2,pretrained,OpenVINO,1.72,CPU,1.93
+SSD_MobileNetV2,retrained,TFLite,2.87,CPU,3.47
+SSD_MobileNetV2,retrained,GraphDef (pb),2.97,CPU,3.77
+SSD_MobileNetV2,retrained,ONNX,1.43,CPU,1.61
+SSD_MobileNetV2,retrained,OpenVINO,1.66,CPU,1.72
+YOLOv5n,pretrained,PyTorch (.pt),9.4,GPU,1.73
+YOLOv5n,pretrained,ONNX,10.1,GPU,1.87
+YOLOv5n,pretrained,OpenVINO,3.4,CPU,2.33
+YOLOv5n,pretrained,TensorRT (.engine),14.1,GPU,
+YOLOv5n,pretrained,SavedModel,2.6,CPU,2.8
+YOLOv5n,pretrained,TorchScript,8.1,GPU,1.9
+YOLOv5n,pretrained,TFLite,1.6,CPU,1.8
+YOLOv5n,retrained,PyTorch (.pt),9.3,GPU,1.66
+YOLOv5n,retrained,ONNX,10.1,GPU,1.92
+YOLOv5n,retrained,OpenVINO,3.3,CPU,2.34
+YOLOv5n,retrained,TensorRT (.engine),14.2,GPU,
+YOLOv5n,retrained,SavedModel,2.7,CPU,2.8
+YOLOv5n,retrained,TorchScript,8.3,GPU,2.0
+YOLOv5n,retrained,TFLite,1.6,CPU,1.8
+YOLOv8n,pretrained,PyTorch (.pt),5.94,GPU,1.76
+YOLOv8n,pretrained,ONNX,6.89,GPU,2.14
+YOLOv8n,pretrained,OpenVINO,2.55,CPU,3.16
+YOLOv8n,pretrained,TensorRT (.engine),15.41,GPU,
+YOLOv8n,pretrained,NCNN,3.21,CPU,2.54
+YOLOv8n,pretrained,MNN,1.62,CPU,1.97
+YOLOv8n,pretrained,SavedModel,1.44,CPU,1.67
+YOLOv8n,pretrained,GraphDef (pb),1.42,CPU,1.68
+YOLOv8n,pretrained,TorchScript,4.51,GPU,1.3
+YOLOv8n,pretrained,TFLite,0.95,CPU,1.07
+YOLOv8n,retrained,PyTorch (.pt),5.68,GPU,1.83
+YOLOv8n,retrained,ONNX,6.79,GPU,2.16
+YOLOv8n,retrained,OpenVINO,2.57,CPU,3.16
+YOLOv8n,retrained,TensorRT (.engine),14.11,GPU,
+YOLOv8n,retrained,NCNN,3.71,CPU,2.77
+YOLOv8n,retrained,MNN,1.72,CPU,2.09
+YOLOv8n,retrained,SavedModel,1.53,CPU,1.78
+YOLOv8n,retrained,GraphDef (pb),1.51,CPU,1.78
+YOLOv8n,retrained,TorchScript,4.76,GPU,1.39
+YOLOv8n,retrained,TFLite,0.96,CPU,1.06
+YOLOv9t,pretrained,PyTorch (.pt),4.15,GPU,1.23
+YOLOv9t,pretrained,ONNX,4.15,GPU,1.79
+YOLOv9t,pretrained,OpenVINO,1.64,CPU,2.44
+YOLOv9t,pretrained,TensorRT (.engine),11.27,GPU,
+YOLOv9t,pretrained,NCNN,2.61,CPU,2.13
+YOLOv9t,pretrained,MNN,1.51,CPU,1.97
+YOLOv9t,pretrained,SavedModel,1.18,CPU,1.38
+YOLOv9t,pretrained,GraphDef (pb),1.2,CPU,1.39
+YOLOv9t,pretrained,TorchScript,3.25,GPU,1.01
+YOLOv9t,pretrained,TFLite,0.86,CPU,0.99
+YOLOv9t,retrained,PyTorch (.pt),4.42,GPU,1.27
+YOLOv9t,retrained,ONNX,6.29,GPU,1.89
+YOLOv9t,retrained,OpenVINO,1.69,CPU,2.47
+YOLOv9t,retrained,TensorRT (.engine),12.78,GPU,
+YOLOv9t,retrained,NCNN,2.83,CPU,2.29
+YOLOv9t,retrained,MNN,1.58,CPU,2.08
+YOLOv9t,retrained,SavedModel,1.28,CPU,1.38
+YOLOv9t,retrained,GraphDef (pb),1.28,CPU,1.43
+YOLOv9t,retrained,TorchScript,3.47,GPU,1.05
+YOLOv9t,retrained,TFLite,0.92,CPU,1.06
+YOLOv10n,pretrained,PyTorch (.pt),6.75,GPU,1.58
+YOLOv10n,pretrained,ONNX,2.04,CPU,2.06
+YOLOv10n,pretrained,OpenVINO,2.8,CPU,2.8
+YOLOv10n,pretrained,TensorRT (.engine),,Unsupported (Opset 17),
+YOLOv10n,pretrained,NCNN,,Unsupported (topk),
+YOLOv10n,pretrained,MNN,1.8,CPU,2.07
+YOLOv10n,pretrained,SavedModel,1.48,CPU,1.56
+YOLOv10n,pretrained,GraphDef (pb),1.49,CPU,1.61
+YOLOv10n,pretrained,TorchScript,5.3,GPU,1.23
+YOLOv10n,pretrained,TFLite,0.98,CPU,1.11
+YOLOv10n,retrained,PyTorch (.pt),6.84,GPU,1.61
+YOLOv10n,retrained,ONNX,2.14,CPU,2.17
+YOLOv10n,retrained,OpenVINO,3.18,CPU,3.18
+YOLOv10n,retrained,TensorRT (.engine),,Unsupported (Opset 17),
+YOLOv10n,retrained,NCNN,,Unsupported (topk),
+YOLOv10n,retrained,MNN,1.89,CPU,2.17
+YOLOv10n,retrained,SavedModel,1.53,CPU,1.63
+YOLOv10n,retrained,GraphDef (pb),1.54,CPU,1.69
+YOLOv10n,retrained,TorchScript,5.46,GPU,1.28
+YOLOv10n,retrained,TFLite,1.03,CPU,1.14
+YOLO11n,pretrained,PyTorch (.pt),6.78,GPU,1.55
+YOLO11n,pretrained,ONNX,6.21,GPU,2.13
+YOLO11n,pretrained,OpenVINO,1.85,CPU,2.92
+YOLO11n,pretrained,TensorRT (.engine),12.6,GPU,
+YOLO11n,pretrained,NCNN,2.76,CPU,2.45
+YOLO11n,pretrained,MNN,1.66,CPU,2.06
+YOLO11n,pretrained,SavedModel,1.47,CPU,1.67
+YOLO11n,pretrained,GraphDef (pb),1.49,CPU,1.68
+YOLO11n,pretrained,TorchScript,5.59,GPU,1.22
+YOLO11n,pretrained,TFLite,1.03,CPU,1.17
+YOLO11n,retrained,PyTorch (.pt),6.96,GPU,1.56
+YOLO11n,retrained,ONNX,6.29,GPU,2.23
+YOLO11n,retrained,OpenVINO,1.9,CPU,3.05
+YOLO11n,retrained,TensorRT (.engine),13.97,GPU,
+YOLO11n,retrained,NCNN,3.24,CPU,2.69
+YOLO11n,retrained,MNN,1.7,CPU,2.15
+YOLO11n,retrained,SavedModel,1.56,CPU,1.72
+YOLO11n,retrained,GraphDef (pb),1.56,CPU,1.74
+YOLO11n,retrained,TorchScript,5.71,GPU,1.24
+YOLO11n,retrained,TFLite,1.08,CPU,1.21
