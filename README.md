@@ -4,7 +4,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-1F4E78?style=for-the-badge)](README.md)
 [![Deutsch](https://img.shields.io/badge/Sprache-Deutsch-2F855A?style=for-the-badge)](README.de.md)
-[![فارسی](https://img.shields.io/badge/زبان-فارسی-C53030?style=for-the-badge)](README.fa.md)
+[![Persian](https://img.shields.io/badge/Language-Persian%20(Farsi)-C53030?style=for-the-badge)](README.fa.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Models](https://img.shields.io/badge/Models-6%20Architectures%20(12%20Checkpoints)-orange.svg)](#4-model-architectures--training-specifications)
@@ -19,7 +19,7 @@
 
 Conventional closed-circuit television (CCTV) systems primarily record video for post-incident review and lack real-time autonomous alerting. Enabling instant human detection alarms directly on low-power edge hardware preserves privacy, eliminates continuous raw-video upload bandwidth, and reduces response latency—yet imposes strict compute, memory, and software-stack constraints.
 
-This repository provides the complete, fully reproducible benchmark suite, trained single-class (`person`) weights, COCO pretrained baselines, surveillance dataset release, comprehensive Excel/CSV tables, uncommented evaluation/plotting scripts, and 300 DPI publication figures comparing **five successive lightweight YOLO generations** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) against **`SSD-MobileNetV2`** across **10 deployment formats** on **NVIDIA Jetson Nano 2GB** and **Raspberry Pi 4B (4GB)**.
+This repository provides the complete, fully reproducible benchmark suite, trained single-class (`person`) weights, COCO pretrained baselines, surveillance dataset release, comprehensive Excel/CSV tables, evaluation and plotting scripts, and 300 DPI publication figures comparing **five successive lightweight YOLO generations** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) against **`SSD-MobileNetV2`** across **10 deployment formats** on **NVIDIA Jetson Nano 2GB** and **Raspberry Pi 4B (4GB)**.
 
 ### Authors
 * **Saeed Rezaei Nour** — M.Sc. Student in Artificial Intelligence, School of Computer Engineering, University of Tehran
@@ -84,7 +84,7 @@ edge-human-detection-benchmark/
 │   ├── per_image_metrics.csv              # Per-image TP/FP/FN across all 482 test images
 │   ├── test_image_manifest.csv            # Metadata & scale counts per test image
 │   └── predictions/                       # Cached raw COCO-format JSON detections per model
-├── scripts/                               # Clean, uncommented Python scripts
+├── scripts/                               # Evaluation, benchmarking, and plotting scripts
 │   ├── evaluate_all_models.py             # End-to-end inference, COCO eval, bootstrap & Excel
 │   ├── benchmark_inference_speed.py       # Frame-by-frame edge hardware FPS benchmark runner
 │   ├── plot_dataset_stats.py              # Generates fig1_dataset_stats

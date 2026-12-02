@@ -4,7 +4,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-1F4E78?style=for-the-badge)](README.md)
 [![Deutsch](https://img.shields.io/badge/Sprache-Deutsch-2F855A?style=for-the-badge)](README.de.md)
-[![فارسی](https://img.shields.io/badge/زبان-فارسی-C53030?style=for-the-badge)](README.fa.md)
+[![Persian](https://img.shields.io/badge/Language-Persian%20(Farsi)-C53030?style=for-the-badge)](README.fa.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Models](https://img.shields.io/badge/Models-6%20Architectures%20(12%20Checkpoints)-orange.svg)](#۴-مشخصات-معماری-مدل‌ها-و-تنظیمات-آموزش)
@@ -72,7 +72,7 @@ edge-human-detection-benchmark/
 │   ├── threshold_sweep_f1.csv             # پیمایش آستانه اطمینان (۰/۰۱ تا ۰/۹۵)
 │   ├── per_image_metrics.csv              # نتایج TP/FP/FN به تفکیک تک‌تک ۴۸۲ تصویر آزمون
 │   └── predictions/                       # خروجی خام پیش‌بینی هر مدل در قالب JSON
-├── scripts/                               # اسکریپت‌های تمیز و بدون کامنت برای ارزیابی و رسم نمودارها
+├── scripts/                               # اسکریپت‌های ارزیابی، بنچمارک و رسم نمودارها
 ├── figures/                               # تمام شکل‌های مقاله با کیفیت 300 DPI (PDF و PNG)
 └── samples/                               # مقایسه‌های کیفی سناریوها و بازبینی چشمی خطاها
 ```

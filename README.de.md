@@ -4,7 +4,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-1F4E78?style=for-the-badge)](README.md)
 [![Deutsch](https://img.shields.io/badge/Sprache-Deutsch-2F855A?style=for-the-badge)](README.de.md)
-[![فارسی](https://img.shields.io/badge/زبان-فارسی-C53030?style=for-the-badge)](README.fa.md)
+[![Persisch](https://img.shields.io/badge/Sprache-Persisch%20(Farsi)-C53030?style=for-the-badge)](README.fa.md)
 
 [![Lizenz: GPL v3](https://img.shields.io/badge/Lizenz-GPLv3-blue.svg)](LICENSE)
 [![Modelle](https://img.shields.io/badge/Modelle-6%20Architekturen%20(12%20Checkpoints)-orange.svg)](#4-modellarchitekturen--trainingskonfiguration)
@@ -19,7 +19,7 @@
 
 Herkömmliche Videoüberwachungssysteme (CCTV) zeichnen Videodaten meist lediglich zur nachträglichen Auswertung auf und bieten keine autonome Echtzeit-Alarmierung. Die direkte Ausführung von Deep-Learning-Detektoren auf kostengünstiger Edge-Hardware schützt die Privatsphäre, vermeidet die kontinuierliche Übertragung von Rohvideodaten und verkürzt Reaktionszeiten drastisch – stellt jedoch strenge Anforderungen an Rechenleistung, Arbeitsspeicher und Software-Kompatibilität.
 
-Dieses Repository stellt die vollständig reproduzierbare Benchmark-Suite, feinabgestimmte Einklassen-Gewichte (`person`), vortrainierte COCO-Basismodelle, den vollständigen Überwachungsdatensatz (über GitHub Releases), umfassende Excel- und CSV-Auswertungen, unkommentierte Python-Skripte sowie druckfertige Abbildungen (300 DPI) bereit. Verglichen werden **fünf aufeinanderfolgende kompakte YOLO-Generationen** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) und **`SSD-MobileNetV2`** in **10 Deployment-Formaten** auf **NVIDIA Jetson Nano 2GB** und **Raspberry Pi 4B (4GB)**.
+Dieses Repository stellt die vollständig reproduzierbare Benchmark-Suite, feinabgestimmte Einklassen-Gewichte (`person`), vortrainierte COCO-Basismodelle, den vollständigen Überwachungsdatensatz (über GitHub Releases), umfassende Excel- und CSV-Auswertungen, Python-Skripte zur Evaluation und Visualisierung sowie druckfertige Abbildungen (300 DPI) bereit. Verglichen werden **fünf aufeinanderfolgende kompakte YOLO-Generationen** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) und **`SSD-MobileNetV2`** in **10 Deployment-Formaten** auf **NVIDIA Jetson Nano 2GB** und **Raspberry Pi 4B (4GB)**.
 
 ### Autoren
 * **Saeed Rezaei Nour** — M.Sc.-Student für Künstliche Intelligenz, Fakultät für Informatik, Universität Teheran
@@ -68,7 +68,7 @@ edge-human-detection-benchmark/
 │   ├── threshold_sweep_f1.csv             # Konfidenzschwellen-Analyse (0,01–0,95)
 │   ├── per_image_metrics.csv              # Einzelbild-Metriken für alle 482 Testbilder
 │   └── predictions/                       # Gespeicherte Rohvorhersagen im COCO-JSON-Format
-├── scripts/                               # Saubere, unkommentierte Python-Skripte
+├── scripts/                               # Python-Skripte für Evaluation, Benchmark & Diagramme
 ├── figures/                               # Alle Publikationsgrafiken (300 DPI PDF & PNG)
 └── samples/                               # Qualitative Vergleiche & FP-Visuelle Audits
 ```
