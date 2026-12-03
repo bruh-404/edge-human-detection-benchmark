@@ -8,7 +8,7 @@
 
 [![Lizenz: GPL v3](https://img.shields.io/badge/Lizenz-GPLv3-blue.svg)](LICENSE)
 [![Modelle](https://img.shields.io/badge/Modelle-6%20Architekturen%20(12%20Checkpoints)-orange.svg)](#4-modellarchitekturen--trainingskonfiguration)
-[![Datensatz](https://img.shields.io/badge/Datensatz-15.745%20Bilder%20%7C%201%20Klasse%20(person)-brightgreen.svg)](#3-überwachungsdatensatz-zur-personenerkennung)
+[![Datensatz](https://img.shields.io/badge/Datensatz-19.488%20Bilder%20%7C%201%20Klasse%20(person)-brightgreen.svg)](#3-überwachungsdatensatz-zur-personenerkennung)
 [![Edge-Hardware](https://img.shields.io/badge/Edge--Hardware-Jetson%20Nano%202GB%20%7C%20Raspberry%20Pi%204B-purple.svg)](#8-inferenzgeschwindigkeit-auf-edge-hardware)
 
 </div>
@@ -27,7 +27,7 @@ Dieses Repository stellt die vollständig reproduzierbare Benchmark-Suite, feina
 * **Reza Afrouzian** — Professor, Fakultät für Elektrotechnik und Informatik, Universität Täbris
 
 ### Zentrale Ergebnisse
-* **Deutlicher Genauigkeitsgewinn durch Domänen-Retraining:** Durch das Nachtrainieren auf dem 15.745 Bilder umfassenden Einklassen-Überwachungsdatensatz steigt der `mAP@0.50` bei den YOLO-Modellen um **+18,4 % bis +35,0 %** (von `0,468–0,597` auf `0,631–0,721`) und bei `SSD-MobileNetV2` um **+102,1 % (`2,02×`)** (von `0,275` auf `0,556`). Alle Zuwächse sind statistisch hochsignifikant (`p < 0,001`, 1.000 gepaarte Bootstrap-Stichproben).
+* **Deutlicher Genauigkeitsgewinn durch Domänen-Retraining:** Durch das Nachtrainieren auf dem 19.488 Bilder umfassenden Einklassen-Überwachungsdatensatz steigt der `mAP@0.50` bei den YOLO-Modellen um **+18,4 % bis +35,0 %** (von `0,468–0,597` auf `0,631–0,721`) und bei `SSD-MobileNetV2` um **+102,1 % (`2,02×`)** (von `0,275` auf `0,556`). Alle Zuwächse sind statistisch hochsignifikant (`p < 0,001`, 1.000 gepaarte Bootstrap-Stichproben).
 * **Dramatische Verbesserung bei Weitwinkel-Innenraum- und Nachtaufnahmen:** Im anspruchsvollen Innenraum-Datensatz `CAVIAR (384×288)` brechen vortrainierte COCO-Modelle stark ein (`0,015–0,248` `mAP@0.50`). Durch das Retraining steigern sich die YOLO-Modelle um das **2,25- bis 4,15-Fache** (`0,494–0,567`) und `SSD-MobileNetV2` um das **28,6-Fache** (`0,015 → 0,441`).
 * **Höchste Erkennungsgenauigkeit (`YOLOv9t`):** `YOLOv9t` erzielt den höchsten `mAP@0.50` (**`0,721`**, 95%-KI `[0,696; 0,744]`), den höchsten `mAP@0.50:0.95` (**`0,428`**) sowie den höchsten optimalen `F1-Score` (**`0,719`**) und übertrifft alle anderen Architekturen auch nach Bonferroni-Korrektur signifikant (`p < 0,001`).
 * **Zweite Leistungsstufe (`YOLOv8n` & `YOLOv10n`):** `YOLOv8n` (`0,690` `mAP@0.50`, `0,397` `mAP@0.50:0.95`) und `YOLOv10n` (`0,686` `mAP@0.50`, `0,405` `mAP@0.50:0.95`) liegen statistisch gleichauf (`p = 0,400`) und schlagen beide `YOLO11n` (`0,664`), `YOLOv5n` (`0,631`) und `SSD-MobileNetV2` (`0,556`) signifikant.
@@ -49,7 +49,7 @@ edge-human-detection-benchmark/
 ├── dataset/
 │   ├── data.yaml                          # Einklassen-YOLO-Konfiguration (nc=1, person)
 │   ├── gt_test.coco.json                  # Ground-Truth-Annotationen im COCO-Format (482 Bilder)
-│   └── (images/ & labels/)                # Download über GitHub Releases v1.0.0 (648 MB ZIP)
+│   └── (images/ & labels/)                # Download über GitHub Releases v1.0.0 (1,74 GiB ZIP)
 ├── weights/
 │   ├── pretrained/                        # Vortrainierte COCO-80-Klassen-Checkpoints
 │   └── retrained/                         # Feinabgestimmte Einklassen-Checkpoints (person)
@@ -79,21 +79,21 @@ edge-human-detection-benchmark/
 
 Der bereinigte Einklassen-Datensatz (`0: person`) vereint praxisnahe Überwachungs- und Personenquellen – **CCTV Curation**, **COCO Limited (nur Personen)**, **Human Dataset v2**, **LLVIP** (Nachtaufnahmen im sichtbaren Spektrum) und **CAVIAR** (Innenraum-Weitwinkelkameras) – ergänzt um gezielt annotierte schwierige Trainingsbeispiele sowie manuelle Bereinigung und Box-Korrektur.
 
-> **Vollständigen Datensatz herunterladen (15.745 Bilder + YOLO-Labels):**  
-> Laden Sie `surveillance_human_detection_dataset.zip` (~648 MB) unter [**Releases (`v1.0.0`)**](https://github.com/bruh-404/edge-human-detection-benchmark/releases/tag/v1.0.0) herunter und entpacken Sie das Archiv in das Verzeichnis `dataset/`.
+> **Vollständigen Datensatz herunterladen (19.488 Bilder + YOLO-Labels):**  
+> Laden Sie `surveillance_human_detection_dataset.zip` (~1,74 GiB / 1,87 GB) unter [**Releases (`v1.0.0`)**](https://github.com/bruh-404/edge-human-detection-benchmark/releases/tag/v1.0.0) herunter und entpacken Sie das Archiv in das Verzeichnis `dataset/`.
 
 ### Statistik der Splits & Test-Teilmengen
 
 | Split / Test-Teilmenge | Bilder | Bilder mit Person (%) | Gültige Personen-Boxen | Ø Personen/Bild | Max. Anzahl | Klein (`<32²`) | Mittel (`32²–96²`) | Groß (`≥96²`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Training (Train)** | 12.388 | 12.388 (100 %) | 42.625 | 3,44 | 66 | 6.720 (15,8 %) | 17.566 (41,2 %) | 18.339 (43,0 %) |
-| **Validierung (Valid)** | 2.875 | 2.875 (100 %) | 12.439 | 4,33 | 74 | 2.009 (16,2 %) | 5.810 (46,7 %) | 4.620 (37,1 %) |
+| **Training (Train)** | 15.402 | 15.402 (100 %) | 50.806 | 3,30 | 66 | 7.923 (15,6 %) | 19.387 (38,2 %) | 23.496 (46,3 %) |
+| **Validierung (Valid)** | 3.604 | 3.604 (100 %) | 14.362 | 3,99 | 74 | 2.247 (15,7 %) | 6.251 (43,5 %) | 5.864 (40,8 %) |
 | **Test (Gesamt)** | **482** | **482 (100 %)** | **2.517** | **5,22** | **23** | **379 (15,1 %)** | **1.209 (48,0 %)** | **929 (36,9 %)** |
 | — Überwachung `640×640` | 204 | 204 (100 %) | 1.878 | 9,21 | 23 | 271 (14,4 %) | 1.043 (55,5 %) | 564 (30,0 %) |
 | — LLVIP Nacht `1280×1024` | 140 | 140 (100 %) | 342 | 2,44 | 8 | 0 (0,0 %) | 20 (5,8 %) | 322 (94,2 %) |
 | — CAVIAR Innen `384×288` | 100 | 100 (100 %) | 186 | 1,86 | 4 | 107 (57,5 %) | 79 (42,5 %) | 0 (0,0 %) |
 | — Weitere Auflösungen | 38 | 38 (100 %) | 111 | 2,92 | 14 | 1 (0,9 %) | 67 (60,4 %) | 43 (38,7 %) |
-| **Gesamt** | **15.745** | **15.745 (100 %)** | **57.581** | **3,66** | **74** | **9.108 (15,8 %)** | **24.585 (42,7 %)** | **23.888 (41,5 %)** |
+| **Gesamt** | **19.488** | **19.488 (100 %)** | **67.685** | **3,47** | **74** | **10.549 (15,6 %)** | **26.847 (39,7 %)** | **30.289 (44,8 %)** |
 
 <p align="center">
   <img src="figures/fig1_dataset_stats.png" width="90%" alt="Datensatzstatistik">

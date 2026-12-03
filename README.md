@@ -8,7 +8,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Models](https://img.shields.io/badge/Models-6%20Architectures%20(12%20Checkpoints)-orange.svg)](#4-model-architectures--training-specifications)
-[![Dataset](https://img.shields.io/badge/Dataset-15%2C745%20Images%20%7C%201%20Class%20(person)-brightgreen.svg)](#3-surveillance-human-detection-dataset)
+[![Dataset](https://img.shields.io/badge/Dataset-19%2C488%20Images%20%7C%201%20Class%20(person)-brightgreen.svg)](#3-surveillance-human-detection-dataset)
 [![Edge Hardware](https://img.shields.io/badge/Edge%20Hardware-Jetson%20Nano%202GB%20%7C%20Raspberry%20Pi%204B-purple.svg)](#8-edge-hardware-inference-speed-benchmarks)
 
 </div>
@@ -27,7 +27,7 @@ This repository provides the complete, fully reproducible benchmark suite, train
 * **Reza Afrouzian** — Professor, Faculty of Electrical & Computer Engineering, University of Tabriz
 
 ### Key Highlights
-* **Surveillance Domain Retraining Works Dramatically:** Fine-tuning on the 15,745-image single-class surveillance dataset improves `mAP@0.50` by **+18.4% to +35.0%** across YOLO models (from `0.468–0.597` to `0.631–0.721`) and **+102.1% (`2.02×`)** for `SSD-MobileNetV2` (from `0.275` to `0.556`), with every gain statistically significant (`p < 0.001`, 1,000 paired bootstrap resamples).
+* **Surveillance Domain Retraining Works Dramatically:** Fine-tuning on the 19,488-image single-class surveillance dataset improves `mAP@0.50` by **+18.4% to +35.0%** across YOLO models (from `0.468–0.597` to `0.631–0.721`) and **+102.1% (`2.02×`)** for `SSD-MobileNetV2` (from `0.275` to `0.556`), with every gain statistically significant (`p < 0.001`, 1,000 paired bootstrap resamples).
 * **Top-Down Indoor & Night Gains:** On challenging wide-angle overhead indoor CCTV (`CAVIAR 384×288`), pretrained COCO models collapse (`0.015–0.248` `mAP@0.50`), whereas retraining boosts YOLO accuracy by **2.25×–4.15×** (`0.494–0.567`) and `SSD-MobileNetV2` by **28.6×** (`0.015 → 0.441`).
 * **Highest Accuracy Winner (`YOLOv9t`):** `YOLOv9t` achieves the highest `mAP@0.50` (**`0.721`**, 95% CI `[0.696, 0.744]`), `mAP@0.50:0.95` (**`0.428`**), and optimal `F1-Score` (**`0.719`**), statistically outperforming all other architectures (`p < 0.001` after Bonferroni correction).
 * **Second Tier (`YOLOv8n` & `YOLOv10n`):** `YOLOv8n` (`0.690` `mAP@0.50`, `0.397` `mAP@0.50:0.95`) and `YOLOv10n` (`0.686` `mAP@0.50`, `0.405` `mAP@0.50:0.95`) are statistically tied (`p = 0.400`) and both significantly outperform `YOLO11n` (`0.664`), `YOLOv5n` (`0.631`), and `SSD-MobileNetV2` (`0.556`).
@@ -49,7 +49,7 @@ edge-human-detection-benchmark/
 ├── dataset/
 │   ├── data.yaml                          # Single-class (nc=1, person) YOLO dataset config
 │   ├── gt_test.coco.json                  # Exact COCO-format ground truth for 482 test images
-│   └── (images/ & labels/)                # Downloadable from GitHub Releases v1.0.0 (648 MB ZIP)
+│   └── (images/ & labels/)                # Downloadable from GitHub Releases v1.0.0 (1.74 GiB ZIP)
 ├── weights/
 │   ├── pretrained/                        # Official COCO 80-class baseline checkpoints
 │   │   ├── yolov5n.pt                     # Classic anchor-based YOLOv5n (matched baseline)
@@ -108,23 +108,23 @@ edge-human-detection-benchmark/
 
 The curated single-class (`0: person`) dataset combines real-world surveillance and human-centric sources—**CCTV Curation**, **COCO Limited (person-only)**, **Human Dataset v2**, **LLVIP** (night low-light street CCTV), **CAVIAR** (indoor overhead wide-angle CCTV), plus custom hard-negative training additions—followed by manual quality filtering and bounding-box refinement.
 
-> **Download the Full Dataset (15,745 Images + YOLO Labels):**  
-> Download `surveillance_human_detection_dataset.zip` (~648 MB) from the [**Releases (`v1.0.0`)**](https://github.com/bruh-404/edge-human-detection-benchmark/releases/tag/v1.0.0) page and extract it directly into `dataset/`.
+> **Download the Full Dataset (19,488 Images + YOLO Labels):**  
+> Download `surveillance_human_detection_dataset.zip` (~1.74 GiB / 1.87 GB) from the [**Releases (`v1.0.0`)**](https://github.com/bruh-404/edge-human-detection-benchmark/releases/tag/v1.0.0) page and extract it directly into `dataset/`.
 
 ### Split & Test Subset Statistics
 
 | Split / Test Subset | Images | Person-Positive (%) | Valid Person Boxes | Mean Persons/Img | Max Crowd | Small (`<32²`) | Medium (`32²–96²`) | Large (`≥96²`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Train** | 12,388 | 12,388 (100%) | 42,625 | 3.44 | 66 | 6,720 (15.8%) | 17,566 (41.2%) | 18,339 (43.0%) |
-| **Validation** | 2,875 | 2,875 (100%) | 12,439 | 4.33 | 74 | 2,009 (16.2%) | 5,810 (46.7%) | 4,620 (37.1%) |
+| **Train** | 15,402 | 15,402 (100%) | 50,806 | 3.30 | 66 | 7,923 (15.6%) | 19,387 (38.2%) | 23,496 (46.3%) |
+| **Validation** | 3,604 | 3,604 (100%) | 14,362 | 3.99 | 74 | 2,247 (15.7%) | 6,251 (43.5%) | 5,864 (40.8%) |
 | **Test (Total)** | **482** | **482 (100%)** | **2,517** | **5.22** | **23** | **379 (15.1%)** | **1,209 (48.0%)** | **929 (36.9%)** |
 | — Surveillance `640×640` | 204 | 204 (100%) | 1,878 | 9.21 | 23 | 271 (14.4%) | 1,043 (55.5%) | 564 (30.0%) |
 | — LLVIP Night `1280×1024` | 140 | 140 (100%) | 342 | 2.44 | 8 | 0 (0.0%) | 20 (5.8%) | 322 (94.2%) |
 | — CAVIAR Indoor `384×288` | 100 | 100 (100%) | 186 | 1.86 | 4 | 107 (57.5%) | 79 (42.5%) | 0 (0.0%) |
 | — Other Surveillance Resolutions | 38 | 38 (100%) | 111 | 2.92 | 14 | 1 (0.9%) | 67 (60.4%) | 43 (38.7%) |
-| **Grand Total** | **15,745** | **15,745 (100%)** | **57,581** | **3.66** | **74** | **9,108 (15.8%)** | **24,585 (42.7%)** | **23,888 (41.5%)** |
+| **Grand Total** | **19,488** | **19,488 (100%)** | **67,685** | **3.47** | **74** | **10,549 (15.6%)** | **26,847 (39.7%)** | **30,289 (44.8%)** |
 
-*(Note: 4 exact duplicate label lines across the raw 57,585 annotations—1 in train, 2 in validation, 1 in test—are deduplicated during evaluation.)*
+*(Note: Train and Validation splits also include LLVIP night frames [1,953 train / 482 valid] and CAVIAR indoor frames [1,061 train / 247 valid] alongside `416×416` and `640×640` CCTV/human scenes. 4 exact duplicate label lines across the raw 67,689 annotations—1 in train, 2 in validation, 1 in test—are deduplicated during evaluation.)*
 
 <p align="center">
   <img src="figures/fig1_dataset_stats.png" width="90%" alt="Dataset Statistics">
