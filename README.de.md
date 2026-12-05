@@ -22,9 +22,9 @@ Herkömmliche Videoüberwachungssysteme (CCTV) zeichnen Videodaten meist ledigli
 Dieses Repository stellt die vollständig reproduzierbare Benchmark-Suite, feinabgestimmte Einklassen-Gewichte (`person`), vortrainierte COCO-Basismodelle, den vollständigen Überwachungsdatensatz (über GitHub Releases), umfassende Excel- und CSV-Auswertungen, Python-Skripte zur Evaluation und Visualisierung sowie druckfertige Abbildungen (300 DPI) bereit. Verglichen werden **fünf aufeinanderfolgende kompakte YOLO-Generationen** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) und **`SSD-MobileNetV2`** in **10 Deployment-Formaten** auf **NVIDIA Jetson Nano 2GB** und **Raspberry Pi 4B (4GB)**.
 
 ### Autoren
-* **Saeed Rezaei Nour** — M.Sc.-Student für Künstliche Intelligenz, Fakultät für Informatik, Universität Teheran
-* **Amirhossein Eslami** — B.Sc. in Informatik, Technische und Ingenieurwissenschaftliche Fakultät Miyaneh, Universität Täbris
-* **Reza Afrouzian** — Professor, Fakultät für Elektrotechnik und Informatik, Universität Täbris
+* **Saeed Rezaei Nour**: M.Sc.-Student für Künstliche Intelligenz, Fakultät für Informatik, Universität Teheran
+* **Amirhossein Eslami**: B.Sc. in Informatik, Technische und Ingenieurwissenschaftliche Fakultät Miyaneh, Universität Täbris
+* **Reza Afrouzian**: Professor, Fakultät für Elektrotechnik und Informatik, Universität Täbris
 
 ### Zentrale Ergebnisse
 * **Deutlicher Genauigkeitsgewinn durch Domänen-Retraining:** Durch das Nachtrainieren auf dem 19.488 Bilder umfassenden Einklassen-Überwachungsdatensatz steigt der `mAP@0.50` bei den YOLO-Modellen um **+18,4 % bis +35,0 %** (von `0,468–0,597` auf `0,631–0,721`) und bei `SSD-MobileNetV2` um **+102,1 % (`2,02×`)** (von `0,275` auf `0,556`). Alle Zuwächse sind statistisch hochsignifikant (`p < 0,001`, 1.000 gepaarte Bootstrap-Stichproben).
@@ -89,10 +89,10 @@ Der bereinigte Einklassen-Datensatz (`0: person`) vereint praxisnahe Überwachun
 | **Training (Train)** | 15.402 | 15.402 (100 %) | 50.806 | 3,30 | 66 | 7.923 (15,6 %) | 19.387 (38,2 %) | 23.496 (46,3 %) |
 | **Validierung (Valid)** | 3.604 | 3.604 (100 %) | 14.362 | 3,99 | 74 | 2.247 (15,7 %) | 6.251 (43,5 %) | 5.864 (40,8 %) |
 | **Test (Gesamt)** | **482** | **482 (100 %)** | **2.517** | **5,22** | **23** | **379 (15,1 %)** | **1.209 (48,0 %)** | **929 (36,9 %)** |
-| — Überwachung `640×640` | 204 | 204 (100 %) | 1.878 | 9,21 | 23 | 271 (14,4 %) | 1.043 (55,5 %) | 564 (30,0 %) |
-| — LLVIP Nacht `1280×1024` | 140 | 140 (100 %) | 342 | 2,44 | 8 | 0 (0,0 %) | 20 (5,8 %) | 322 (94,2 %) |
-| — CAVIAR Innen `384×288` | 100 | 100 (100 %) | 186 | 1,86 | 4 | 107 (57,5 %) | 79 (42,5 %) | 0 (0,0 %) |
-| — Weitere Auflösungen | 38 | 38 (100 %) | 111 | 2,92 | 14 | 1 (0,9 %) | 67 (60,4 %) | 43 (38,7 %) |
+|: Überwachung `640×640` | 204 | 204 (100 %) | 1.878 | 9,21 | 23 | 271 (14,4 %) | 1.043 (55,5 %) | 564 (30,0 %) |
+|: LLVIP Nacht `1280×1024` | 140 | 140 (100 %) | 342 | 2,44 | 8 | 0 (0,0 %) | 20 (5,8 %) | 322 (94,2 %) |
+|: CAVIAR Innen `384×288` | 100 | 100 (100 %) | 186 | 1,86 | 4 | 107 (57,5 %) | 79 (42,5 %) | 0 (0,0 %) |
+|: Weitere Auflösungen | 38 | 38 (100 %) | 111 | 2,92 | 14 | 1 (0,9 %) | 67 (60,4 %) | 43 (38,7 %) |
 | **Gesamt** | **19.488** | **19.488 (100 %)** | **67.685** | **3,47** | **74** | **10.549 (15,6 %)** | **26.847 (39,7 %)** | **30.289 (44,8 %)** |
 
 <p align="center">
@@ -107,9 +107,9 @@ Alle feinabgestimmten Modelle sind Einklassen-Detektoren (`nc = 1`), die ausgehe
 
 | Modellarchitektur | Eingangsgröße | Max. Det. | Parameter (M) | GFLOPs | Dateigröße (MB) | Batch Size | Epochen (Beste) | Optimierer (LR) | Mosaic |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SSD-MobileNetV2** | `416×416` | 100 | 4,59 | 2,34 | 18,49 | 32 | 109 (—) | Momentum (0,07) | — |
-| **YOLOv5n** | `640×640` | 300 | 1,76 | 4,13 | 3,91 | 30 | 60 (—) | SGD (0,01) | 1,0 |
-| **YOLOv8n** | `640×640` | 300 | 3,01 | 8,08 | 6,25 | 7 | 60 (60) | Auto (0,01) | — |
+| **SSD-MobileNetV2** | `416×416` | 100 | 4,59 | 2,34 | 18,49 | 32 | 109 (-) | Momentum (0,07) |: |
+| **YOLOv5n** | `640×640` | 300 | 1,76 | 4,13 | 3,91 | 30 | 60 (-) | SGD (0,01) | 1,0 |
+| **YOLOv8n** | `640×640` | 300 | 3,01 | 8,08 | 6,25 | 7 | 60 (60) | Auto (0,01) |: |
 | **YOLOv9t** | `640×640` | 300 | 1,97 | 7,60 | 4,65 | 192 | 117 (97) | SGD (0,01) | 1,0 |
 | **YOLOv10n** | `640×640` | 300 | 2,27 | 6,59 | 5,77 | 192 | 159 (139) | SGD (0,01) | 1,0 |
 | **YOLO11n** | `640×640` | 300 | 2,58 | 6,37 | 5,49 | 192 | 182 (142) | Auto (0,01) | 1,0 |
@@ -195,18 +195,18 @@ Gemessen wurde der vollständige Durchsatz pro Einzelbild (**Vorverarbeitung + M
 
 | Hardware | Modell (Retrained) | PT | ONNX | OpenVINO | TensorRT | NCNN | MNN | SavedModel | GraphDef | TorchScript | TFLite |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Jetson Nano 2GB** | SSD-MNv2 | — | 1,43 | 1,66 | — | — | — | — | 2,97 | — | 2,87 |
-| **Jetson Nano 2GB** | YOLOv5n | 9,30* | 10,10* | 3,30 | **14,20*** | — | — | 2,70 | — | 8,30* | 1,60 |
+| **Jetson Nano 2GB** | SSD-MNv2 |: | 1,43 | 1,66 |: |: |: |: | 2,97 |: | 2,87 |
+| **Jetson Nano 2GB** | YOLOv5n | 9,30* | 10,10* | 3,30 | **14,20*** |: |: | 2,70 |: | 8,30* | 1,60 |
 | **Jetson Nano 2GB** | YOLOv8n | 5,68* | 6,79* | 2,57 | 14,11* | 3,71 | 1,72 | 1,53 | 1,51 | 4,76* | 0,96 |
 | **Jetson Nano 2GB** | YOLOv9t | 4,42* | 6,29* | 1,69 | 12,78* | 2,83 | 1,58 | 1,28 | 1,28 | 3,47* | 0,92 |
 | **Jetson Nano 2GB** | YOLOv10n | 6,84* | 2,14 | 3,18 | Fehlgeschl. | Fehlgeschl. | 1,89 | 1,53 | 1,54 | 5,46* | 1,03 |
 | **Jetson Nano 2GB** | YOLO11n | 6,96* | 6,29* | 1,90 | 13,97* | 3,24 | 1,70 | 1,56 | 1,56 | 5,71* | 1,08 |
-| **Raspberry Pi 4B** | SSD-MNv2 | — | 1,61 | 1,72 | — | — | — | — | **3,77** | — | 3,47 |
-| **Raspberry Pi 4B** | YOLOv5n | 1,66 | 1,92 | 2,34 | — | — | — | 2,80 | — | 2,00 | 1,80 |
-| **Raspberry Pi 4B** | YOLOv8n | 1,83 | 2,16 | 3,16 | — | 2,77 | 2,09 | 1,78 | 1,78 | 1,39 | 1,06 |
-| **Raspberry Pi 4B** | YOLOv9t | 1,27 | 1,89 | 2,47 | — | 2,29 | 2,08 | 1,38 | 1,43 | 1,05 | 1,06 |
-| **Raspberry Pi 4B** | YOLOv10n | 1,61 | 2,17 | **3,18** | — | Fehlgeschl. | 2,17 | 1,63 | 1,69 | 1,28 | 1,14 |
-| **Raspberry Pi 4B** | YOLO11n | 1,56 | 2,23 | 3,05 | — | 2,69 | 2,15 | 1,72 | 1,74 | 1,24 | 1,21 |
+| **Raspberry Pi 4B** | SSD-MNv2 |: | 1,61 | 1,72 |: |: |: |: | **3,77** |: | 3,47 |
+| **Raspberry Pi 4B** | YOLOv5n | 1,66 | 1,92 | 2,34 |: |: |: | 2,80 |: | 2,00 | 1,80 |
+| **Raspberry Pi 4B** | YOLOv8n | 1,83 | 2,16 | 3,16 |: | 2,77 | 2,09 | 1,78 | 1,78 | 1,39 | 1,06 |
+| **Raspberry Pi 4B** | YOLOv9t | 1,27 | 1,89 | 2,47 |: | 2,29 | 2,08 | 1,38 | 1,43 | 1,05 | 1,06 |
+| **Raspberry Pi 4B** | YOLOv10n | 1,61 | 2,17 | **3,18** |: | Fehlgeschl. | 2,17 | 1,63 | 1,69 | 1,28 | 1,14 |
+| **Raspberry Pi 4B** | YOLO11n | 1,56 | 2,23 | 3,05 |: | 2,69 | 2,15 | 1,72 | 1,74 | 1,24 | 1,21 |
 
 <p align="center">
   <img src="figures/fig7_speed_accuracy_pareto.png" width="49%" alt="Pareto-Front">

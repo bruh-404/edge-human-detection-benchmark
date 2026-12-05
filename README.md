@@ -17,17 +17,17 @@
 
 ## 1. Overview & Motivation
 
-Conventional closed-circuit television (CCTV) systems primarily record video for post-incident review and lack real-time autonomous alerting. Enabling instant human detection alarms directly on low-power edge hardware preserves privacy, eliminates continuous raw-video upload bandwidth, and reduces response latency—yet imposes strict compute, memory, and software-stack constraints.
+Conventional closed-circuit television (CCTV) systems primarily record video for post-incident review and lack real-time autonomous alerting. Enabling instant human detection alarms directly on low-power edge hardware preserves privacy, eliminates continuous raw-video upload bandwidth, and reduces response latency, yet imposes strict compute, memory, and software-stack constraints.
 
-This repository provides the complete, fully reproducible benchmark suite, trained single-class (`person`) weights, COCO pretrained baselines, surveillance dataset release, comprehensive Excel/CSV tables, evaluation and plotting scripts, and 300 DPI publication figures comparing **five successive lightweight YOLO generations** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) against **`SSD-MobileNetV2`** across **10 deployment formats** on **NVIDIA Jetson Nano 2GB** and **Raspberry Pi 4B (4GB)**.
+This repository provides the reproducible benchmark suite, trained single-class (`person`) weights, COCO pretrained baselines, surveillance dataset release, comprehensive Excel/CSV tables, evaluation and plotting scripts, and 300 DPI publication figures comparing **five successive lightweight YOLO generations** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) against **`SSD-MobileNetV2`** across **10 deployment formats** on **NVIDIA Jetson Nano 2GB** and **Raspberry Pi 4B (4GB)**.
 
 ### Authors
-* **Saeed Rezaei Nour** — M.Sc. Student in Artificial Intelligence, School of Computer Engineering, University of Tehran
-* **Amirhossein Eslami** — B.Sc. in Computer Engineering, Faculty of Technical & Engineering of Miyaneh, University of Tabriz
-* **Reza Afrouzian** — Professor, Faculty of Electrical & Computer Engineering, University of Tabriz
+* **Saeed Rezaei Nour**: M.Sc. Student in Artificial Intelligence, School of Computer Engineering, University of Tehran
+* **Amirhossein Eslami**: B.Sc. in Computer Engineering, Faculty of Technical & Engineering of Miyaneh, University of Tabriz
+* **Reza Afrouzian**: Professor, Faculty of Electrical & Computer Engineering, University of Tabriz
 
 ### Key Highlights
-* **Surveillance Domain Retraining Works Dramatically:** Fine-tuning on the 19,488-image single-class surveillance dataset improves `mAP@0.50` by **+18.4% to +35.0%** across YOLO models (from `0.468–0.597` to `0.631–0.721`) and **+102.1% (`2.02×`)** for `SSD-MobileNetV2` (from `0.275` to `0.556`), with every gain statistically significant (`p < 0.001`, 1,000 paired bootstrap resamples).
+* **Impact of Surveillance Domain Retraining:** Fine-tuning on the 19,488-image single-class surveillance dataset improves `mAP@0.50` by **+18.4% to +35.0%** across YOLO models (from `0.468–0.597` to `0.631–0.721`) and **+102.1% (`2.02×`)** for `SSD-MobileNetV2` (from `0.275` to `0.556`), with every gain statistically significant (`p < 0.001`, 1,000 paired bootstrap resamples).
 * **Top-Down Indoor & Night Gains:** On challenging wide-angle overhead indoor CCTV (`CAVIAR 384×288`), pretrained COCO models collapse (`0.015–0.248` `mAP@0.50`), whereas retraining boosts YOLO accuracy by **2.25×–4.15×** (`0.494–0.567`) and `SSD-MobileNetV2` by **28.6×** (`0.015 → 0.441`).
 * **Highest Accuracy Winner (`YOLOv9t`):** `YOLOv9t` achieves the highest `mAP@0.50` (**`0.721`**, 95% CI `[0.696, 0.744]`), `mAP@0.50:0.95` (**`0.428`**), and optimal `F1-Score` (**`0.719`**), statistically outperforming all other architectures (`p < 0.001` after Bonferroni correction).
 * **Second Tier (`YOLOv8n` & `YOLOv10n`):** `YOLOv8n` (`0.690` `mAP@0.50`, `0.397` `mAP@0.50:0.95`) and `YOLOv10n` (`0.686` `mAP@0.50`, `0.405` `mAP@0.50:0.95`) are statistically tied (`p = 0.400`) and both significantly outperform `YOLO11n` (`0.664`), `YOLOv5n` (`0.631`), and `SSD-MobileNetV2` (`0.556`).
@@ -43,7 +43,7 @@ This repository provides the complete, fully reproducible benchmark suite, train
 edge-human-detection-benchmark/
 ├── README.md                              # Complete documentation (English)
 ├── README.de.md                           # Vollständige Dokumentation (Deutsch)
-├── README.fa.md                           # مستندات جامع صفر تا صد (فارسی)
+├── README.fa.md                           # مستندات کامل (فارسی)
 ├── LICENSE                                # GNU GPLv3 License
 ├── requirements.txt                       # Python dependencies
 ├── dataset/
@@ -106,7 +106,7 @@ edge-human-detection-benchmark/
 
 ## 3. Surveillance Human Detection Dataset
 
-The curated single-class (`0: person`) dataset combines real-world surveillance and human-centric sources—**CCTV Curation**, **COCO Limited (person-only)**, **Human Dataset v2**, **LLVIP** (night low-light street CCTV), **CAVIAR** (indoor overhead wide-angle CCTV), plus custom hard-negative training additions—followed by manual quality filtering and bounding-box refinement.
+The curated single-class (`0: person`) dataset combines real-world surveillance and human-centric sources: **CCTV Curation**, **COCO Limited (person-only)**, **Human Dataset v2**, **LLVIP** (night low-light street CCTV), **CAVIAR** (indoor overhead wide-angle CCTV), plus custom hard-negative training additions, followed by manual quality filtering and bounding-box refinement.
 
 > **Download the Full Dataset (19,488 Images + YOLO Labels):**  
 > Download `surveillance_human_detection_dataset.zip` (~1.74 GiB / 1.87 GB) from the [**Releases (`v1.0.0`)**](https://github.com/bruh-404/edge-human-detection-benchmark/releases/tag/v1.0.0) page and extract it directly into `dataset/`.
@@ -118,13 +118,13 @@ The curated single-class (`0: person`) dataset combines real-world surveillance 
 | **Train** | 15,402 | 15,402 (100%) | 50,806 | 3.30 | 66 | 7,923 (15.6%) | 19,387 (38.2%) | 23,496 (46.3%) |
 | **Validation** | 3,604 | 3,604 (100%) | 14,362 | 3.99 | 74 | 2,247 (15.7%) | 6,251 (43.5%) | 5,864 (40.8%) |
 | **Test (Total)** | **482** | **482 (100%)** | **2,517** | **5.22** | **23** | **379 (15.1%)** | **1,209 (48.0%)** | **929 (36.9%)** |
-| — Surveillance `640×640` | 204 | 204 (100%) | 1,878 | 9.21 | 23 | 271 (14.4%) | 1,043 (55.5%) | 564 (30.0%) |
-| — LLVIP Night `1280×1024` | 140 | 140 (100%) | 342 | 2.44 | 8 | 0 (0.0%) | 20 (5.8%) | 322 (94.2%) |
-| — CAVIAR Indoor `384×288` | 100 | 100 (100%) | 186 | 1.86 | 4 | 107 (57.5%) | 79 (42.5%) | 0 (0.0%) |
-| — Other Surveillance Resolutions | 38 | 38 (100%) | 111 | 2.92 | 14 | 1 (0.9%) | 67 (60.4%) | 43 (38.7%) |
+|: Surveillance `640×640` | 204 | 204 (100%) | 1,878 | 9.21 | 23 | 271 (14.4%) | 1,043 (55.5%) | 564 (30.0%) |
+|: LLVIP Night `1280×1024` | 140 | 140 (100%) | 342 | 2.44 | 8 | 0 (0.0%) | 20 (5.8%) | 322 (94.2%) |
+|: CAVIAR Indoor `384×288` | 100 | 100 (100%) | 186 | 1.86 | 4 | 107 (57.5%) | 79 (42.5%) | 0 (0.0%) |
+|: Other Surveillance Resolutions | 38 | 38 (100%) | 111 | 2.92 | 14 | 1 (0.9%) | 67 (60.4%) | 43 (38.7%) |
 | **Grand Total** | **19,488** | **19,488 (100%)** | **67,685** | **3.47** | **74** | **10,549 (15.6%)** | **26,847 (39.7%)** | **30,289 (44.8%)** |
 
-*(Note: Train and Validation splits also include LLVIP night frames [1,953 train / 482 valid] and CAVIAR indoor frames [1,061 train / 247 valid] alongside `416×416` and `640×640` CCTV/human scenes. 4 exact duplicate label lines across the raw 67,689 annotations—1 in train, 2 in validation, 1 in test—are deduplicated during evaluation.)*
+*(Note: Train and Validation splits also include LLVIP night frames [1,953 train / 482 valid] and CAVIAR indoor frames [1,061 train / 247 valid] alongside `416×416` and `640×640` CCTV/human scenes. 4 exact duplicate label lines across the raw 67,689 annotations (1 in train, 2 in validation, 1 in test) are deduplicated during evaluation.)*
 
 <p align="center">
   <img src="figures/fig1_dataset_stats.png" width="90%" alt="Dataset Statistics">
@@ -138,9 +138,9 @@ All retrained models are single-class (`nc = 1`) detectors initialized from offi
 
 | Model Architecture | Input Size | Max Det. | Params (M) | GFLOPs | File Size (MB) | Batch Size | Epochs (Best) | Optimizer (LR) | Mosaic |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SSD-MobileNetV2** | `416×416` | 100 | 4.59 | 2.34 | 18.49 | 32 | 109 (—) | Momentum (0.07) | — |
-| **YOLOv5n** | `640×640` | 300 | 1.76 | 4.13 | 3.91 | 30 | 60 (—) | SGD (0.01) | 1.0 |
-| **YOLOv8n** | `640×640` | 300 | 3.01 | 8.08 | 6.25 | 7 | 60 (60) | Auto (0.01) | — |
+| **SSD-MobileNetV2** | `416×416` | 100 | 4.59 | 2.34 | 18.49 | 32 | 109 (-) | Momentum (0.07) |: |
+| **YOLOv5n** | `640×640` | 300 | 1.76 | 4.13 | 3.91 | 30 | 60 (-) | SGD (0.01) | 1.0 |
+| **YOLOv8n** | `640×640` | 300 | 3.01 | 8.08 | 6.25 | 7 | 60 (60) | Auto (0.01) |: |
 | **YOLOv9t** | `640×640` | 300 | 1.97 | 7.60 | 4.65 | 192 | 117 (97) | SGD (0.01) | 1.0 |
 | **YOLOv10n** | `640×640` | 300 | 2.27 | 6.59 | 5.77 | 192 | 159 (139) | SGD (0.01) | 1.0 |
 | **YOLO11n** | `640×640` | 300 | 2.58 | 6.37 | 5.49 | 192 | 182 (142) | Auto (0.01) | 1.0 |
@@ -194,7 +194,7 @@ Using 1,000 paired bootstrap resamples over the 482 test images with Bonferroni 
 
 * **`YOLOv9t` is significantly #1** over every rival: vs. `YOLOv8n` (`Δ = +0.0306`, 95% CI `[+0.0188, +0.0422]`, `p < 0.001`), vs. `YOLOv10n` (`Δ = +0.0352`, `p < 0.001`), vs. `YOLO11n` (`Δ = +0.0571`, `p < 0.001`), vs. `YOLOv5n` (`Δ = +0.0895`, `p < 0.001`), and vs. `SSD-MobileNetV2` (`Δ = +0.1647`, `p < 0.001`).
 * **`YOLOv8n` vs. `YOLOv10n`** shows no statistically significant difference in either `mAP@0.50` (`Δ = +0.0046`, `p = 0.400`) or `mAP@0.50:0.95` (`Δ = -0.0082`, `p = 0.092`).
-* **All other pairwise differences** among retrained models—and all 6 **Retrained vs. Pretrained** improvements—are statistically significant even after Bonferroni correction (`p < 0.001`).
+* **All other pairwise differences** among retrained models, as well as all 6 **Retrained vs. Pretrained** improvements, are statistically significant even after Bonferroni correction (`p < 0.001`).
 
 ---
 
@@ -215,7 +215,7 @@ High-confidence false positives (`τ ≥ 0.50`) on all 482 test images are categ
 | **YOLO11n** | 66 | 6 | 35 | 4 | 21 | 31.8% | 2.18 |
 | **SSD-MobileNetV2** | 282 | 27 | 158 | 44 | 53 | 18.8% | 1.20 |
 
-Visual inspection of all Category-C boxes (`samples/error_analysis/`) confirms that remaining high-confidence FPs stem primarily from two sources: (1) genuinely unlabeled or frame-edge-cropped real humans missed during annotation, and (2) static recurring background fixtures across sequential frames from fixed CCTV cameras (e.g., a reception kiosk or street bollard), which can be trivially suppressed in production via temporal tracking or static background masking.
+Visual inspection of all Category-C boxes (`samples/error_analysis/`) confirms that remaining high-confidence FPs stem primarily from two sources: (1) genuinely unlabeled or frame-edge-cropped real humans missed during annotation, and (2) static recurring background fixtures across sequential frames from fixed CCTV cameras (e.g., a reception kiosk or street bollard), which can be easily filtered during deployment via temporal tracking or static background masking.
 
 <p align="center">
   <img src="figures/fig4_f1_confidence.png" width="49%" alt="F1 Confidence">
@@ -230,18 +230,18 @@ End-to-end frame-by-frame throughput (**preprocessing + inference + NMS**, `batc
 
 | Hardware | Model (Retrained) | PT | ONNX | OpenVINO | TensorRT | NCNN | MNN | SavedModel | GraphDef | TorchScript | TFLite |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Jetson Nano 2GB** | SSD-MNv2 | — | 1.43 | 1.66 | — | — | — | — | 2.97 | — | 2.87 |
-| **Jetson Nano 2GB** | YOLOv5n | 9.30* | 10.10* | 3.30 | **14.20*** | — | — | 2.70 | — | 8.30* | 1.60 |
+| **Jetson Nano 2GB** | SSD-MNv2 |: | 1.43 | 1.66 |: |: |: |: | 2.97 |: | 2.87 |
+| **Jetson Nano 2GB** | YOLOv5n | 9.30* | 10.10* | 3.30 | **14.20*** |: |: | 2.70 |: | 8.30* | 1.60 |
 | **Jetson Nano 2GB** | YOLOv8n | 5.68* | 6.79* | 2.57 | 14.11* | 3.71 | 1.72 | 1.53 | 1.51 | 4.76* | 0.96 |
 | **Jetson Nano 2GB** | YOLOv9t | 4.42* | 6.29* | 1.69 | 12.78* | 2.83 | 1.58 | 1.28 | 1.28 | 3.47* | 0.92 |
 | **Jetson Nano 2GB** | YOLOv10n | 6.84* | 2.14 | 3.18 | Failed | Failed | 1.89 | 1.53 | 1.54 | 5.46* | 1.03 |
 | **Jetson Nano 2GB** | YOLO11n | 6.96* | 6.29* | 1.90 | 13.97* | 3.24 | 1.70 | 1.56 | 1.56 | 5.71* | 1.08 |
-| **Raspberry Pi 4B** | SSD-MNv2 | — | 1.61 | 1.72 | — | — | — | — | **3.77** | — | 3.47 |
-| **Raspberry Pi 4B** | YOLOv5n | 1.66 | 1.92 | 2.34 | — | — | — | 2.80 | — | 2.00 | 1.80 |
-| **Raspberry Pi 4B** | YOLOv8n | 1.83 | 2.16 | 3.16 | — | 2.77 | 2.09 | 1.78 | 1.78 | 1.39 | 1.06 |
-| **Raspberry Pi 4B** | YOLOv9t | 1.27 | 1.89 | 2.47 | — | 2.29 | 2.08 | 1.38 | 1.43 | 1.05 | 1.06 |
-| **Raspberry Pi 4B** | YOLOv10n | 1.61 | 2.17 | **3.18** | — | Failed | 2.17 | 1.63 | 1.69 | 1.28 | 1.14 |
-| **Raspberry Pi 4B** | YOLO11n | 1.56 | 2.23 | 3.05 | — | 2.69 | 2.15 | 1.72 | 1.74 | 1.24 | 1.21 |
+| **Raspberry Pi 4B** | SSD-MNv2 |: | 1.61 | 1.72 |: |: |: |: | **3.77** |: | 3.47 |
+| **Raspberry Pi 4B** | YOLOv5n | 1.66 | 1.92 | 2.34 |: |: |: | 2.80 |: | 2.00 | 1.80 |
+| **Raspberry Pi 4B** | YOLOv8n | 1.83 | 2.16 | 3.16 |: | 2.77 | 2.09 | 1.78 | 1.78 | 1.39 | 1.06 |
+| **Raspberry Pi 4B** | YOLOv9t | 1.27 | 1.89 | 2.47 |: | 2.29 | 2.08 | 1.38 | 1.43 | 1.05 | 1.06 |
+| **Raspberry Pi 4B** | YOLOv10n | 1.61 | 2.17 | **3.18** |: | Failed | 2.17 | 1.63 | 1.69 | 1.28 | 1.14 |
+| **Raspberry Pi 4B** | YOLO11n | 1.56 | 2.23 | 3.05 |: | 2.69 | 2.15 | 1.72 | 1.74 | 1.24 | 1.21 |
 
 * **TensorRT FP16 Compatibility Note:** `YOLOv10n` exports ONNX with `Opset 17`, which exceeds the `Opset 13` ceiling of JetPack 4.6's `TensorRT 8.0` ONNX parser (and NCNN lacks its `TopK` operator). It still runs on GPU via PyTorch (`6.84 FPS`).
 * **TensorFlow / TFLite Note:** Under our JetPack 4.6 configuration, standard TF/TFLite builds executed on CPU rather than CUDA GPU; hence `SSD-MobileNetV2` FPS on Jetson Nano reflects CPU execution and is not directly comparable against GPU-accelerated TensorRT YOLO numbers.
@@ -260,29 +260,29 @@ End-to-end frame-by-frame throughput (**preprocessing + inference + NMS**, `batc
 </p>
 
 Additional scenarios are included in `samples/`:
-* `samples/sample1_cctv_surveillance.png` — Overhead railway corridor CCTV (`640×640`, 8 pedestrians)
-* `samples/sample2_night_llvip.png` — Low-light street surveillance (`LLVIP 1280×1024`)
-* `samples/sample3_indoor_caviar.png` — Wide-angle indoor overhead lobby (`CAVIAR 384×288`)
-* `samples/sample4_crowded_scene.png` — Dense 23-person indoor scene (`640×640`)
-* `samples/error_analysis/` — Visual Category-C FP audit grids for `YOLOv9t` and `YOLOv8n`
+* `samples/sample1_cctv_surveillance.png`: Overhead railway corridor CCTV (`640×640`, 8 pedestrians)
+* `samples/sample2_night_llvip.png`: Low-light street surveillance (`LLVIP 1280×1024`)
+* `samples/sample3_indoor_caviar.png`: Wide-angle indoor overhead lobby (`CAVIAR 384×288`)
+* `samples/sample4_crowded_scene.png`: Dense 23-person indoor scene (`640×640`)
+* `samples/error_analysis/`: Visual Category-C FP audit grids for `YOLOv9t` and `YOLOv8n`
 
 ---
 
 ## 10. Comprehensive Excel Workbook (`results/benchmark_results_complete.xlsx`)
 
 The workbook contains **12 formatted tabs** covering every computed number:
-1. `Summary_Overview` — Side-by-side pretrained vs. retrained gains & peak edge speeds
-2. `Accuracy_Metrics` — All 13 checkpoints (`mAP`, 95% CIs, `AP_S/M/L`, `AP50_S/M/L`, `AR`, optimal & fixed thresholds)
-3. `Resolution_Breakdown` — Performance across All 482, CCTV 640×640, LLVIP Night, CAVIAR Indoor, and Other
-4. `Detection_Outcomes` — Exact `TP`, `FP`, `FN`, Precision, Recall, F1, and `FP/image` at `τ = 0.25`, `τ*`, and `τ = 0.50`
-5. `FP_Error_Taxonomy` — Full `A1`, `A2`, `B`, `C` breakdowns at `τ = 0.50` and `τ = 0.25`
-6. `Bootstrap_Tests` — All 15 retrained pairs + 6 pretrained-vs-retrained paired bootstrap tests with Bonferroni flags
-7. `Model_Specs` — Exact parameters, GFLOPs, decimal MB / binary MiB sizes, and training settings
-8. `Dataset_Statistics` — Train/Val/Test + test subset counts, crowd statistics, and scale distributions
-9. `Speed_Benchmarks` — Complete 10-format FPS records on Jetson Nano 2GB & Raspberry Pi 4B
-10. `Threshold_Sweep_F1` — Full confidence sweep (`0.01–0.95`) for all 12 primary checkpoints
-11. `Top16_FP_Audit` — Coordinates, confidences, and image IDs for top Category-C false positives
-12. `Per_Image_Summary` — Per-image `TP/FP/FN` across all 482 test images
+1. `Summary_Overview`: Side-by-side pretrained vs. retrained gains & peak edge speeds
+2. `Accuracy_Metrics`: All 13 checkpoints (`mAP`, 95% CIs, `AP_S/M/L`, `AP50_S/M/L`, `AR`, optimal & fixed thresholds)
+3. `Resolution_Breakdown`: Performance across All 482, CCTV 640×640, LLVIP Night, CAVIAR Indoor, and Other
+4. `Detection_Outcomes`: Exact `TP`, `FP`, `FN`, Precision, Recall, F1, and `FP/image` at `τ = 0.25`, `τ*`, and `τ = 0.50`
+5. `FP_Error_Taxonomy`: Full `A1`, `A2`, `B`, `C` breakdowns at `τ = 0.50` and `τ = 0.25`
+6. `Bootstrap_Tests`: All 15 retrained pairs + 6 pretrained-vs-retrained paired bootstrap tests with Bonferroni flags
+7. `Model_Specs`: Exact parameters, GFLOPs, decimal MB / binary MiB sizes, and training settings
+8. `Dataset_Statistics`: Train/Val/Test + test subset counts, crowd statistics, and scale distributions
+9. `Speed_Benchmarks`: Complete 10-format FPS records on Jetson Nano 2GB & Raspberry Pi 4B
+10. `Threshold_Sweep_F1`: Full confidence sweep (`0.01–0.95`) for all 12 primary checkpoints
+11. `Top16_FP_Audit`: Coordinates, confidences, and image IDs for top Category-C false positives
+12. `Per_Image_Summary`: Per-image `TP/FP/FN` across all 482 test images
 
 ---
 
