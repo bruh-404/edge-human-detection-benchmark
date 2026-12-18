@@ -86,10 +86,10 @@ edge-human-detection-benchmark/
 │   ├── notifier.py                        # Asynchrone Alarme (Telegram, Webhook, MQTT, GPIO, CSV/SQLite)
 │   ├── web_ui.py                          # Optionales lokales LAN-Web-Dashboard ohne Cloud
 │   └── requirements-deploy.txt            # Schlanke Deployment-Abhängigkeiten
-└── docs/                                  # Technische Praxishandbücher in 3 Sprachen (PDF & Word)
-    ├── Edge_Guard_Technician_Manual_DE.pdf / .docx
-    ├── Edge_Guard_Technician_Manual_EN.pdf / .docx
-    └── Edge_Guard_Technician_Manual_FA.pdf / .docx
+└── docs/                                  # Technische Praxishandbücher in 3 Sprachen (PDF)
+    ├── Edge_Guard_Technician_Manual_DE.pdf
+    ├── Edge_Guard_Technician_Manual_EN.pdf
+    └── Edge_Guard_Technician_Manual_FA.pdf
 ```
 
 ---
@@ -301,13 +301,13 @@ pip install -r requirements-deploy.txt
 python3 service.py --config config.yaml
 ```
 
-### Vollständige technische Handbücher (3 Sprachen, PDF & Word)
+### Vollständige technische Handbücher (3 Sprachen, PDF)
 
 Ausführliche Schritt-für-Schritt-Anleitungen zu Hardware-Verkabelung, DVR/NVR-RTSP-Adressen, GPIO-Relais, manueller Einrichtung, TensorRT-/OpenVINO-Export, `config.yaml`-Referenz und Fehlerbehebung:
 
-* **Deutsch:** [PDF-Handbuch (DE)](docs/Edge_Guard_Technician_Manual_DE.pdf) | [Word DOCX (DE)](docs/Edge_Guard_Technician_Manual_DE.docx)
-* **English:** [PDF Manual (EN)](docs/Edge_Guard_Technician_Manual_EN.pdf) | [Word DOCX (EN)](docs/Edge_Guard_Technician_Manual_EN.docx)
-* **Persisch (فارسی):** [PDF-Handbuch (FA)](docs/Edge_Guard_Technician_Manual_FA.pdf) | [Word DOCX (FA)](docs/Edge_Guard_Technician_Manual_FA.docx)
+* **Deutsch:** [PDF-Handbuch (DE)](docs/Edge_Guard_Technician_Manual_DE.pdf)
+* **English:** [PDF Manual (EN)](docs/Edge_Guard_Technician_Manual_EN.pdf)
+* **Persisch (فارسی):** [PDF-Handbuch (FA)](docs/Edge_Guard_Technician_Manual_FA.pdf)
 
 ---
 

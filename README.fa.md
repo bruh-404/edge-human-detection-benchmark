@@ -90,10 +90,10 @@ edge-human-detection-benchmark/
 │   ├── notifier.py                        # هشدار ناهمگام تلگرام، وب‌هوک، MQTT، رله GPIO و لاگ CSV/SQLite
 │   ├── web_ui.py                          # داشبورد وب سبک محلی اختیاری در شبکه LAN
 │   └── requirements-deploy.txt            # پیش‌نیازهای سبک استقرار
-└── docs/                                  # دفترچه‌های فنی صفر تا صد راه‌اندازی به ۳ زبان (PDF و Word)
-    ├── Edge_Guard_Technician_Manual_FA.pdf / .docx
-    ├── Edge_Guard_Technician_Manual_EN.pdf / .docx
-    └── Edge_Guard_Technician_Manual_DE.pdf / .docx
+└── docs/                                  # دفترچه‌های فنی صفر تا صد راه‌اندازی به ۳ زبان (PDF)
+    ├── Edge_Guard_Technician_Manual_FA.pdf
+    ├── Edge_Guard_Technician_Manual_EN.pdf
+    └── Edge_Guard_Technician_Manual_DE.pdf
 ```
 
 <div dir="rtl">
@@ -332,13 +332,13 @@ python3 service.py --config config.yaml
 
 <div dir="rtl">
 
-### دفترچه‌های فنی کامل صفر تا صد راه‌اندازی (۳ زبان: PDF و Word)
+### دفترچه‌های فنی کامل صفر تا صد راه‌اندازی (۳ زبان، PDF)
 
-تمام جزئیات عملی شامل لیست سخت‌افزار، سیم‌کشی رله GPIO، یافتن لینک RTSP دستگاه‌های DVR/NVR، نصب دستی گام‌به‌گام، تبدیل مدل به TensorRT و OpenVINO، مرجع کامل `config.yaml` و عیب‌یابی میدانی در فایل‌های زیر قرار دارد:
+تمام جزئیات عملی شامل لیست سخت‌افزار، سیم‌کشی رله GPIO، یافتن لینک RTSP دستگاه‌های DVR/NVR، نصب دستی گام‌به‌گام، تبدیل مدل به TensorRT و OpenVINO، مرجع کامل `config.yaml` و عیب‌یابی میدانی در فایل‌های PDF زیر قرار دارد:
 
-* **فارسی (Persian):** [دفترچه PDF فارسی](docs/Edge_Guard_Technician_Manual_FA.pdf) | [فایل Word قابل ویرایش](docs/Edge_Guard_Technician_Manual_FA.docx)
-* **انگلیسی (English):** [PDF Manual (EN)](docs/Edge_Guard_Technician_Manual_EN.pdf) | [Word DOCX (EN)](docs/Edge_Guard_Technician_Manual_EN.docx)
-* **آلمانی (Deutsch):** [PDF-Handbuch (DE)](docs/Edge_Guard_Technician_Manual_DE.pdf) | [Word DOCX (DE)](docs/Edge_Guard_Technician_Manual_DE.docx)
+* **فارسی (Persian):** [دفترچه PDF فارسی](docs/Edge_Guard_Technician_Manual_FA.pdf)
+* **انگلیسی (English):** [PDF Manual (EN)](docs/Edge_Guard_Technician_Manual_EN.pdf)
+* **آلمانی (Deutsch):** [PDF-Handbuch (DE)](docs/Edge_Guard_Technician_Manual_DE.pdf)
 
 ---
 

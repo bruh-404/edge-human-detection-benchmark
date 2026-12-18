@@ -116,10 +116,10 @@ edge-human-detection-benchmark/
 │   ├── web_ui.py                          # Optional zero-dependency local LAN dashboard
 │   ├── cli_helper.py                      # Safe YAML reader/toggler helper for edge-guard CLI
 │   └── requirements-deploy.txt            # Lightweight deployment dependencies
-└── docs/                                  # Complete zero-to-hero technician deployment manuals
-    ├── Edge_Guard_Technician_Manual_EN.pdf / .docx
-    ├── Edge_Guard_Technician_Manual_FA.pdf / .docx
-    └── Edge_Guard_Technician_Manual_DE.pdf / .docx
+└── docs/                                  # Complete zero-to-hero technician deployment manuals (PDF)
+    ├── Edge_Guard_Technician_Manual_EN.pdf
+    ├── Edge_Guard_Technician_Manual_FA.pdf
+    └── Edge_Guard_Technician_Manual_DE.pdf
 ```
 
 ---
@@ -367,9 +367,9 @@ python3 service.py --config config.yaml
 
 Full step-by-step hardware wiring, DVR/NVR RTSP setup, GPIO relay pinout, manual setup, TensorRT/OpenVINO export commands, `config.yaml` reference, and field troubleshooting are documented in our trilingual technician manuals:
 
-* **English:** [PDF Manual](docs/Edge_Guard_Technician_Manual_EN.pdf) | [Word DOCX](docs/Edge_Guard_Technician_Manual_EN.docx)
-* **Persian (فارسی):** [PDF Manual](docs/Edge_Guard_Technician_Manual_FA.pdf) | [Word DOCX](docs/Edge_Guard_Technician_Manual_FA.docx)
-* **Deutsch (German):** [PDF Manual](docs/Edge_Guard_Technician_Manual_DE.pdf) | [Word DOCX](docs/Edge_Guard_Technician_Manual_DE.docx)
+* **English:** [Edge_Guard_Technician_Manual_EN.pdf](docs/Edge_Guard_Technician_Manual_EN.pdf)
+* **Persian (فارسی):** [Edge_Guard_Technician_Manual_FA.pdf](docs/Edge_Guard_Technician_Manual_FA.pdf)
+* **Deutsch (German):** [Edge_Guard_Technician_Manual_DE.pdf](docs/Edge_Guard_Technician_Manual_DE.pdf)
 
 ---
 
