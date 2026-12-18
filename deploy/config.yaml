@@ -1,0 +1,100 @@
+camera:
+  name: "cam01"
+  source: "rtsp://admin:password@192.168.1.100:554/Streaming/Channels/101"
+  reconnect_enabled: true
+  reconnect_min_delay: 2.0
+  reconnect_max_delay: 30.0
+  resize_width: 0
+  resize_height: 0
+
+model:
+  weights: "/opt/edge-guard/weights/yolov9t_retrained.pt"
+  backend: "auto"
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  imgsz: 640
+  device: "auto"
+  person_class_id: 0
+  frame_skip: 1
+
+filtering:
+  temporal_confirm:
+    enabled: true
+    min_consecutive_frames: 3
+  motion_gate:
+    enabled: false
+    min_area_ratio: 0.008
+    var_threshold: 32
+    idle_interval_sec: 1.0
+  roi:
+    enabled: false
+    polygon:
+      - [0.05, 0.05]
+      - [0.95, 0.05]
+      - [0.95, 0.95]
+      - [0.05, 0.95]
+  schedule:
+    enabled: false
+    start_time: "22:00"
+    end_time: "06:00"
+    days: [0, 1, 2, 3, 4, 5, 6]
+  privacy_mask:
+    enabled: false
+    zones: []
+
+recording:
+  enabled: true
+  mode: "event_only"
+  output_dir: "/var/lib/edge-guard/recordings"
+  codec: "mp4v"
+  fps: 10.0
+  pre_event_seconds: 4
+  post_event_seconds: 8
+  segment_seconds: 300
+  draw_boxes: true
+  retention:
+    enabled: true
+    max_disk_usage_percent: 85
+    max_days: 14
+
+alerts:
+  enabled: true
+  cooldown_seconds: 30
+  save_snapshot: true
+  snapshot_dir: "/var/lib/edge-guard/snapshots"
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+    send_photo: true
+  webhook:
+    enabled: false
+    url: ""
+    auth_header: ""
+    include_snapshot: false
+  mqtt:
+    enabled: false
+    broker: "127.0.0.1"
+    port: 1883
+    topic: "edge-guard/alerts"
+    username: ""
+    password: ""
+  gpio_relay:
+    enabled: false
+    pin: 18
+    active_high: true
+    hold_seconds: 5
+  event_log:
+    enabled: true
+    csv_path: "/var/lib/edge-guard/events.csv"
+    sqlite_path: "/var/lib/edge-guard/events.db"
+
+web_ui:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8080
+  jpeg_quality: 75
+
+system:
+  log_level: "INFO"
+  stats_interval_seconds: 30

@@ -78,7 +78,22 @@ edge-human-detection-benchmark/
 │   └── predictions/                       # خروجی خام پیش‌بینی هر مدل در قالب JSON
 ├── scripts/                               # اسکریپت‌های ارزیابی، بنچمارک و رسم نمودارها
 ├── figures/                               # تمام شکل‌های مقاله با کیفیت 300 DPI (PDF و PNG)
-└── samples/                               # مقایسه‌های کیفی سناریوها و بازبینی چشمی خطاها
+├── samples/                               # مقایسه‌های کیفی سناریوها و بازبینی چشمی خطاها
+├── deploy/                                # سرویس عملیاتی Edge-Guard، منوی تعاملی CLI و نصب تک‌دستوری
+│   ├── install.sh                         # اسکریپت نصب خودکار (Ubuntu / Debian / RPi OS / Jetson)
+│   ├── edge-guard                         # منوی مدیریت تعاملی ترمینال و سوئیچ روشن/خاموش قابلیت‌ها
+│   ├── edge-guard.service                 # فایل سرویس systemd جهت بازیابی خودکار پس از قطع برق
+│   ├── config.yaml                        # پیکربندی کامل با امکان فعال/غیرفعال‌سازی هر قابلیت
+│   ├── service.py                         # هسته اجرایی دریافت RTSP/USB، تشخیص و مدیریت رویداد
+│   ├── detectors.py                       # موتور چندقالب (.pt، .engine، OpenVINO، ONNX، TFLite، NCNN)
+│   ├── recorder.py                        # ضبط رویدادمحور (بافر قبل/بعد) یا پیوسته + پاک‌سازی خودکار دیسک
+│   ├── notifier.py                        # هشدار ناهمگام تلگرام، وب‌هوک، MQTT، رله GPIO و لاگ CSV/SQLite
+│   ├── web_ui.py                          # داشبورد وب سبک محلی اختیاری در شبکه LAN
+│   └── requirements-deploy.txt            # پیش‌نیازهای سبک استقرار
+└── docs/                                  # دفترچه‌های فنی صفر تا صد راه‌اندازی به ۳ زبان (PDF و Word)
+    ├── Edge_Guard_Technician_Manual_FA.pdf / .docx
+    ├── Edge_Guard_Technician_Manual_EN.pdf / .docx
+    └── Edge_Guard_Technician_Manual_DE.pdf / .docx
 ```
 
 <div dir="rtl">
@@ -275,7 +290,59 @@ python scripts/benchmark_inference_speed.py --mode benchmark --weight weights/re
 
 ---
 
-## ۱۰. استناد و مجوز
+## ۱۰. سرویس استقرار عملیاتی روی سخت‌افزار لبه (`edge-guard`)
+
+برای تبدیل عملی سیستم‌های دوربین مداربسته سنتی (DVR/NVR و دوربین‌های آنالوگ یا تحت شبکه) به سامانه هوشمند تشخیص انسان، پوشه **`deploy/`** شامل یک سرویس کامل، ماژولار و مقاوم در برابر قطعی برق برای **Ubuntu، Debian، Raspberry Pi OS و NVIDIA Jetson Linux** ارائه شده است.
+
+* **کنترل کامل روشن/خاموش روی همه قابلیت‌ها:** انتخاب بین ضبط فقط هنگام حضور انسان (`event_only` با بافر قبل و بعد از رویداد در RAM) یا ضبط معمولی پیوسته (`continuous`)، پاک‌سازی خودکار دیسک، تأیید چندفریمی، دروازه حرکت (`motion_gate`)، محدوده حساس (`ROI`)، زمان‌بندی ساعتی، ماسک حریم خصوصی، هشدار تلگرام/وب‌هوک/MQTT/رله GPIO، لاگ CSV/SQLite و داشبورد وب محلی.
+* **پشتیبانی از مدل‌های آینده و ۷ قالب استقرار:** امکان معرفی هر فایل وزن جدید از طریق منو یا فایل تنظیمات در قالب‌های `.pt`، `.engine` (TensorRT)، `OpenVINO`، `.onnx`، `.tflite`، `.torchscript` و `NCNN` با تشخیص خودکار موتور اجرا.
+* **پایداری پس از قطعی برق:** اجرای خودکار پس از راه‌اندازی مجدد برد از طریق `systemd` به همراه اتصال مجدد هوشمند به جریان RTSP.
+
+### نصب تک‌دستوری خودکار (لینوکس، اوبونتو، دبین، رزبری پای و جتسون)
+
+</div>
+
+```bash
+sudo bash -c "$(curl -Ls https://raw.githubusercontent.com/bruh-404/edge-human-detection-benchmark/main/deploy/install.sh)"
+```
+
+<div dir="rtl">
+
+پس از نصب، با اجرای دستور زیر منوی مدیریت تعاملی برای کنترل سرویس، تغییر وزن مدل و فعال یا غیرفعال کردن تمام قابلیت‌ها باز می‌شود:
+
+</div>
+
+```bash
+sudo edge-guard
+```
+
+<div dir="rtl">
+
+### خلاصه نصب دستی (Manual Installation)
+
+</div>
+
+```bash
+sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip git curl ffmpeg libglib2.0-0 libgl1
+git clone https://github.com/bruh-404/edge-human-detection-benchmark.git && cd edge-human-detection-benchmark/deploy
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements-deploy.txt
+python3 service.py --config config.yaml
+```
+
+<div dir="rtl">
+
+### دفترچه‌های فنی کامل صفر تا صد راه‌اندازی (۳ زبان: PDF و Word)
+
+تمام جزئیات عملی شامل لیست سخت‌افزار، سیم‌کشی رله GPIO، یافتن لینک RTSP دستگاه‌های DVR/NVR، نصب دستی گام‌به‌گام، تبدیل مدل به TensorRT و OpenVINO، مرجع کامل `config.yaml` و عیب‌یابی میدانی در فایل‌های زیر قرار دارد:
+
+* **فارسی (Persian):** [دفترچه PDF فارسی](docs/Edge_Guard_Technician_Manual_FA.pdf) | [فایل Word قابل ویرایش](docs/Edge_Guard_Technician_Manual_FA.docx)
+* **انگلیسی (English):** [PDF Manual (EN)](docs/Edge_Guard_Technician_Manual_EN.pdf) | [Word DOCX (EN)](docs/Edge_Guard_Technician_Manual_EN.docx)
+* **آلمانی (Deutsch):** [PDF-Handbuch (DE)](docs/Edge_Guard_Technician_Manual_DE.pdf) | [Word DOCX (DE)](docs/Edge_Guard_Technician_Manual_DE.docx)
+
+---
+
+## ۱۱. استناد و مجوز
 
 در صورت استفاده از این مجموعه‌داده، وزن‌های آموزش‌دیده یا نتایج بنچمارک در پژوهش خود، لطفاً به شکل زیر استناد کنید:
 

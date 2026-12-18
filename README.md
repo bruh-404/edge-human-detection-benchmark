@@ -103,7 +103,23 @@ edge-human-detection-benchmark/
 │   ├── plot_top_fp_audit.py               # Generates visual Category-C FP audit grids
 │   └── run_all_plots.py                   # Master plotting orchestrator
 ├── figures/                               # All publication figures (300 DPI PDF & PNG)
-└── samples/                               # Qualitative scenario comparisons & FP visual audits
+├── samples/                               # Qualitative scenario comparisons & FP visual audits
+├── deploy/                                # Production Edge-Guard service, CLI menu & 1-click installer
+│   ├── install.sh                         # One-click installer (Ubuntu / Debian / RPi OS / Jetson)
+│   ├── edge-guard                         # Interactive terminal management panel & CLI
+│   ├── edge-guard.service                 # Systemd unit for power-loss auto-recovery
+│   ├── config.yaml                        # Modular configuration with toggles for every feature
+│   ├── service.py                         # Main RTSP / USB inference & event orchestration service
+│   ├── detectors.py                       # Multi-format backend (.pt, .engine, OpenVINO, ONNX, TFLite, NCNN)
+│   ├── recorder.py                        # Event-only (pre/post buffer) & continuous recorder + retention
+│   ├── notifier.py                        # Async Telegram, Webhook, MQTT, GPIO relay & CSV/SQLite logger
+│   ├── web_ui.py                          # Optional zero-dependency local LAN dashboard
+│   ├── cli_helper.py                      # Safe YAML reader/toggler helper for edge-guard CLI
+│   └── requirements-deploy.txt            # Lightweight deployment dependencies
+└── docs/                                  # Complete zero-to-hero technician deployment manuals
+    ├── Edge_Guard_Technician_Manual_EN.pdf / .docx
+    ├── Edge_Guard_Technician_Manual_FA.pdf / .docx
+    └── Edge_Guard_Technician_Manual_DE.pdf / .docx
 ```
 
 ---
@@ -317,7 +333,47 @@ pip install -r requirements.txt
 
 ---
 
-## 12. Citation & License
+## 12. Production Edge Deployment Service (`edge-guard`)
+
+To bridge the gap between academic benchmarking and field deployment on legacy CCTV infrastructure, this repository includes **`deploy/`**, a modular, power-resilient edge service that runs on **Ubuntu, Debian, Raspberry Pi OS, and NVIDIA Jetson Linux**.
+
+* **Every Feature Toggleable:** Independently enable or disable human-only event recording (`event_only` with RAM pre/post-event buffer) vs. `continuous` recording, disk auto-retention, multi-frame temporal confirmation, motion gate, ROI polygon zone, active schedule, privacy masks, Telegram/Webhook/MQTT/GPIO relay alerts, CSV/SQLite logging, RTSP auto-reconnect, and an optional local LAN web dashboard.
+* **Plug-in Custom / Future Weights:** Supports `.pt`, `.engine` (TensorRT FP16), `OpenVINO` (`*_openvino_model` / `.xml`), `.onnx`, `.tflite`, `.torchscript`, and `NCNN` with automatic backend detection (`backend: auto`).
+* **Power-Loss Recovery:** Managed via `systemd` (`Restart=always`) with exponential-backoff RTSP reconnection after power or network outages.
+
+### One-Click Installation (Linux / Ubuntu / Debian / Raspberry Pi OS / Jetson)
+
+```bash
+sudo bash -c "$(curl -Ls https://raw.githubusercontent.com/bruh-404/edge-human-detection-benchmark/main/deploy/install.sh)"
+```
+
+After installation, manage the service, switch models, and toggle any feature ON/OFF from the interactive terminal menu:
+
+```bash
+sudo edge-guard
+```
+
+### Manual Installation Summary
+
+```bash
+sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip git curl ffmpeg libglib2.0-0 libgl1
+git clone https://github.com/bruh-404/edge-human-detection-benchmark.git && cd edge-human-detection-benchmark/deploy
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements-deploy.txt
+python3 service.py --config config.yaml
+```
+
+### Complete Technician Deployment Manuals (Zero-to-Hero Guides)
+
+Full step-by-step hardware wiring, DVR/NVR RTSP setup, GPIO relay pinout, manual setup, TensorRT/OpenVINO export commands, `config.yaml` reference, and field troubleshooting are documented in our trilingual technician manuals:
+
+* **English:** [PDF Manual](docs/Edge_Guard_Technician_Manual_EN.pdf) | [Word DOCX](docs/Edge_Guard_Technician_Manual_EN.docx)
+* **Persian (فارسی):** [PDF Manual](docs/Edge_Guard_Technician_Manual_FA.pdf) | [Word DOCX](docs/Edge_Guard_Technician_Manual_FA.docx)
+* **Deutsch (German):** [PDF Manual](docs/Edge_Guard_Technician_Manual_DE.pdf) | [Word DOCX](docs/Edge_Guard_Technician_Manual_DE.docx)
+
+---
+
+## 13. Citation & License
 
 If you use this dataset, trained weights, or benchmark results in your research, please cite:
 

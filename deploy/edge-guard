@@ -1,0 +1,356 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+INSTALL_DIR="/opt/edge-guard"
+CONFIG_FILE="/etc/edge-guard/config.yaml"
+DATA_DIR="/var/lib/edge-guard"
+SERVICE_NAME="edge-guard"
+PYTHON_BIN="${INSTALL_DIR}/venv/bin/python3"
+HELPER="${INSTALL_DIR}/app/cli_helper.py"
+SERVICE_PY="${INSTALL_DIR}/app/service.py"
+RAW_BASE="https://raw.githubusercontent.com/bruh-404/edge-human-detection-benchmark/main"
+
+if [[ ! -f "${CONFIG_FILE}" ]]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    if [[ -f "${SCRIPT_DIR}/config.yaml" ]]; then
+        CONFIG_FILE="${SCRIPT_DIR}/config.yaml"
+        HELPER="${SCRIPT_DIR}/cli_helper.py"
+        SERVICE_PY="${SCRIPT_DIR}/service.py"
+        PYTHON_BIN="$(command -v python3)"
+    fi
+fi
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+BOLD='\033[1m'
+NC='\033[0m'
+
+cfg_get()    { "${PYTHON_BIN}" "${HELPER}" get "${CONFIG_FILE}" "$1"; }
+cfg_set()    { "${PYTHON_BIN}" "${HELPER}" set "${CONFIG_FILE}" "$1" "$2" "${3:-str}"; }
+cfg_toggle() { "${PYTHON_BIN}" "${HELPER}" toggle "${CONFIG_FILE}" "$1"; }
+
+service_state() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet "${SERVICE_NAME}" 2>/dev/null; then
+        echo -e "${GREEN}RUNNING${NC}"
+    else
+        echo -e "${RED}STOPPED${NC}"
+    fi
+}
+
+boot_state() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl is-enabled --quiet "${SERVICE_NAME}" 2>/dev/null; then
+        echo -e "${GREEN}ENABLED${NC}"
+    else
+        echo -e "${YELLOW}DISABLED${NC}"
+    fi
+}
+
+prompt_restart() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet "${SERVICE_NAME}" 2>/dev/null; then
+        read -rp "Restart service now to apply changes? [Y/n]: " ans
+        if [[ -z "${ans}" || "${ans}" =~ ^[Yy]$ ]]; then
+            systemctl restart "${SERVICE_NAME}"
+            echo -e "${GREEN}Service restarted.${NC}"
+        fi
+    fi
+}
+
+menu_camera() {
+    echo -e "\n${CYAN}--- Camera / DVR Source Configuration ---${NC}"
+    echo -e "Current Name   : $(cfg_get camera.name)"
+    echo -e "Current Source : $(cfg_get camera.source)"
+    echo -e "Examples:"
+    echo -e "  RTSP (Hikvision) : rtsp://admin:pass@192.168.1.100:554/Streaming/Channels/101"
+    echo -e "  RTSP (Dahua)     : rtsp://admin:pass@192.168.1.100:554/cam/realmonitor?channel=1&subtype=1"
+    echo -e "  USB Capture      : /dev/video0  (or 0)"
+    echo -e "  Local Video File : /path/to/test.mp4"
+    echo ""
+    read -rp "New Camera Name (leave blank to keep): " cname
+    read -rp "New Video Source (leave blank to keep): " csrc
+    [[ -n "${cname}" ]] && cfg_set camera.name "${cname}" str
+    [[ -n "${csrc}" ]] && cfg_set camera.source "${csrc}" str
+    echo -e "${GREEN}Camera settings saved.${NC}"
+    prompt_restart
+}
+
+menu_model() {
+    echo -e "\n${CYAN}--- Detection Model & Runtime Configuration ---${NC}"
+    echo -e "Current Weights : $(cfg_get model.weights)"
+    echo -e "Current Backend : $(cfg_get model.backend)"
+    echo -e "Confidence      : $(cfg_get model.conf_threshold)"
+    echo -e "Input Size      : $(cfg_get model.imgsz)"
+    echo -e "Frame Skip      : $(cfg_get model.frame_skip)"
+    echo -e "Supported Formats: .pt | .engine (TensorRT) | *_openvino_model / .xml | .onnx | .tflite | .torchscript | *_ncnn_model"
+    echo ""
+    if [[ -d "${INSTALL_DIR}/weights" ]]; then
+        echo -e "${YELLOW}Available weights in ${INSTALL_DIR}/weights/:${NC}"
+        ls -1 "${INSTALL_DIR}/weights" 2>/dev/null || true
+        echo ""
+    fi
+    read -rp "Enter full path to model weights (blank to keep): " mpath
+    read -rp "Backend [auto/ultralytics/tensorrt/openvino/onnx/tflite/torchscript/ncnn] (blank to keep): " mback
+    read -rp "Confidence threshold e.g. 0.35 (blank to keep): " mconf
+    read -rp "Input image size e.g. 640 or 416 (blank to keep): " msz
+    read -rp "Frame skip e.g. 1=all frames, 2=every 2nd frame (blank to keep): " mskip
+    if [[ -n "${mpath}" ]]; then
+        if [[ -e "${mpath}" ]]; then
+            cfg_set model.weights "${mpath}" str
+        else
+            echo -e "${YELLOW}Warning: path does not exist yet, saving anyway.${NC}"
+            cfg_set model.weights "${mpath}" str
+        fi
+    fi
+    [[ -n "${mback}" ]] && cfg_set model.backend "${mback}" str
+    [[ -n "${mconf}" ]] && cfg_set model.conf_threshold "${mconf}" float
+    [[ -n "${msz}" ]] && cfg_set model.imgsz "${msz}" int
+    [[ -n "${mskip}" ]] && cfg_set model.frame_skip "${mskip}" int
+    echo -e "${GREEN}Model settings updated.${NC}"
+    prompt_restart
+}
+
+menu_toggles() {
+    while true; do
+        echo -e "\n${CYAN}--- Toggle Features ON / OFF ---${NC}"
+        "${PYTHON_BIN}" "${HELPER}" summary "${CONFIG_FILE}"
+        echo " 0. Back to Main Menu"
+        echo ""
+        read -rp "Select option number to toggle [0-18]: " tchoice
+        case "${tchoice}" in
+            1)  echo "Recording Enabled -> $(cfg_toggle recording.enabled)" ;;
+            2)
+                cur=$(cfg_get recording.mode)
+                if [[ "${cur}" == "event_only" ]]; then
+                    cfg_set recording.mode "continuous" str
+                    echo "Recording Mode -> continuous"
+                else
+                    cfg_set recording.mode "event_only" str
+                    echo "Recording Mode -> event_only"
+                fi
+                ;;
+            3)  echo "Draw Boxes -> $(cfg_toggle recording.draw_boxes)" ;;
+            4)  echo "Auto Disk Cleanup -> $(cfg_toggle recording.retention.enabled)" ;;
+            5)  echo "Temporal Confirmation -> $(cfg_toggle filtering.temporal_confirm.enabled)" ;;
+            6)  echo "Motion Gate -> $(cfg_toggle filtering.motion_gate.enabled)" ;;
+            7)  echo "ROI Zone Filter -> $(cfg_toggle filtering.roi.enabled)" ;;
+            8)  echo "Active Schedule -> $(cfg_toggle filtering.schedule.enabled)" ;;
+            9)  echo "Privacy Mask -> $(cfg_toggle filtering.privacy_mask.enabled)" ;;
+            10) echo "Alerts Master Switch -> $(cfg_toggle alerts.enabled)" ;;
+            11) echo "Save Alert Snapshot -> $(cfg_toggle alerts.save_snapshot)" ;;
+            12) echo "Telegram Alerts -> $(cfg_toggle alerts.telegram.enabled)" ;;
+            13) echo "Webhook Alerts -> $(cfg_toggle alerts.webhook.enabled)" ;;
+            14) echo "MQTT Alerts -> $(cfg_toggle alerts.mqtt.enabled)" ;;
+            15) echo "GPIO Relay Output -> $(cfg_toggle alerts.gpio_relay.enabled)" ;;
+            16) echo "CSV/SQLite Event Log -> $(cfg_toggle alerts.event_log.enabled)" ;;
+            17) echo "Local Web Dashboard -> $(cfg_toggle web_ui.enabled)" ;;
+            18) echo "RTSP Auto-Reconnect -> $(cfg_toggle camera.reconnect_enabled)" ;;
+            0)  prompt_restart; break ;;
+            *)  echo -e "${RED}Invalid selection.${NC}" ;;
+        esac
+    done
+}
+
+menu_alerts() {
+    echo -e "\n${CYAN}--- Alert Channels Configuration ---${NC}"
+    echo "1. Configure Telegram Bot"
+    echo "2. Configure HTTP Webhook"
+    echo "3. Configure MQTT Broker"
+    echo "4. Configure GPIO Relay Pin"
+    echo "5. Set Alert Cooldown Seconds (current: $(cfg_get alerts.cooldown_seconds))"
+    echo "0. Back"
+    read -rp "Select [0-5]: " ac
+    case "${ac}" in
+        1)
+            read -rp "Telegram Bot Token: " tok
+            read -rp "Telegram Chat ID: " cid
+            [[ -n "${tok}" ]] && cfg_set alerts.telegram.bot_token "${tok}" str
+            [[ -n "${cid}" ]] && cfg_set alerts.telegram.chat_id "${cid}" str
+            cfg_set alerts.telegram.enabled true bool
+            echo -e "${GREEN}Telegram enabled and saved.${NC}"
+            prompt_restart
+            ;;
+        2)
+            read -rp "Webhook URL: " wurl
+            read -rp "Authorization Header (optional): " wauth
+            [[ -n "${wurl}" ]] && cfg_set alerts.webhook.url "${wurl}" str
+            [[ -n "${wauth}" ]] && cfg_set alerts.webhook.auth_header "${wauth}" str
+            cfg_set alerts.webhook.enabled true bool
+            echo -e "${GREEN}Webhook enabled and saved.${NC}"
+            prompt_restart
+            ;;
+        3)
+            read -rp "MQTT Broker IP/Host: " mb
+            read -rp "MQTT Port [1883]: " mp
+            read -rp "MQTT Topic [edge-guard/alerts]: " mt
+            [[ -n "${mb}" ]] && cfg_set alerts.mqtt.broker "${mb}" str
+            [[ -n "${mp}" ]] && cfg_set alerts.mqtt.port "${mp}" int
+            [[ -n "${mt}" ]] && cfg_set alerts.mqtt.topic "${mt}" str
+            cfg_set alerts.mqtt.enabled true bool
+            echo -e "${GREEN}MQTT enabled and saved.${NC}"
+            prompt_restart
+            ;;
+        4)
+            read -rp "GPIO BCM Pin [18]: " gpin
+            read -rp "Hold Duration Seconds [5]: " ghold
+            [[ -n "${gpin}" ]] && cfg_set alerts.gpio_relay.pin "${gpin}" int
+            [[ -n "${ghold}" ]] && cfg_set alerts.gpio_relay.hold_seconds "${ghold}" float
+            cfg_set alerts.gpio_relay.enabled true bool
+            echo -e "${GREEN}GPIO relay enabled and saved.${NC}"
+            prompt_restart
+            ;;
+        5)
+            read -rp "Cooldown seconds: " cdsec
+            [[ -n "${cdsec}" ]] && cfg_set alerts.cooldown_seconds "${cdsec}" float
+            prompt_restart
+            ;;
+        0) return ;;
+    esac
+}
+
+menu_recording() {
+    echo -e "\n${CYAN}--- Recording & Disk Retention Settings ---${NC}"
+    echo -e "Mode               : $(cfg_get recording.mode) (event_only / continuous)"
+    echo -e "Pre-Event Buffer   : $(cfg_get recording.pre_event_seconds) s"
+    echo -e "Post-Event Tail    : $(cfg_get recording.post_event_seconds) s"
+    echo -e "Segment Duration   : $(cfg_get recording.segment_seconds) s"
+    echo -e "Max Disk Usage     : $(cfg_get recording.retention.max_disk_usage_percent) %"
+    echo -e "Retention Days     : $(cfg_get recording.retention.max_days) days"
+    echo ""
+    read -rp "Mode [event_only/continuous] (blank to keep): " rmode
+    read -rp "Pre-event seconds (blank to keep): " rpre
+    read -rp "Post-event seconds (blank to keep): " rpost
+    read -rp "Segment seconds (blank to keep): " rseg
+    read -rp "Max disk usage % (blank to keep): " rdisk
+    read -rp "Max retention days (blank to keep): " rdays
+    [[ -n "${rmode}" ]] && cfg_set recording.mode "${rmode}" str
+    [[ -n "${rpre}" ]] && cfg_set recording.pre_event_seconds "${rpre}" float
+    [[ -n "${rpost}" ]] && cfg_set recording.post_event_seconds "${rpost}" float
+    [[ -n "${rseg}" ]] && cfg_set recording.segment_seconds "${rseg}" float
+    [[ -n "${rdisk}" ]] && cfg_set recording.retention.max_disk_usage_percent "${rdisk}" float
+    [[ -n "${rdays}" ]] && cfg_set recording.retention.max_days "${rdays}" int
+    echo -e "${GREEN}Recording settings saved.${NC}"
+    prompt_restart
+}
+
+menu_filtering() {
+    echo -e "\n${CYAN}--- Filtering & Schedule Parameters ---${NC}"
+    echo -e "Min Consecutive Frames : $(cfg_get filtering.temporal_confirm.min_consecutive_frames)"
+    echo -e "Schedule Window        : $(cfg_get filtering.schedule.start_time) -> $(cfg_get filtering.schedule.end_time)"
+    read -rp "Min consecutive frames for confirmation (blank to keep): " mcf
+    read -rp "Schedule Start HH:MM e.g. 22:00 (blank to keep): " sst
+    read -rp "Schedule End   HH:MM e.g. 06:00 (blank to keep): " setm
+    [[ -n "${mcf}" ]] && cfg_set filtering.temporal_confirm.min_consecutive_frames "${mcf}" int
+    [[ -n "${sst}" ]] && cfg_set filtering.schedule.start_time "${sst}" str
+    [[ -n "${setm}" ]] && cfg_set filtering.schedule.end_time "${setm}" str
+    echo -e "${GREEN}Filter parameters saved.${NC}"
+    prompt_restart
+}
+
+run_update() {
+    echo -e "${CYAN}Updating Edge-Guard modules from GitHub...${NC}"
+    for fname in service.py detectors.py recorder.py notifier.py web_ui.py cli_helper.py edge-guard; do
+        curl -fsSL "${RAW_BASE}/deploy/${fname}" -o "${INSTALL_DIR}/app/${fname}"
+    done
+    cp "${INSTALL_DIR}/app/edge-guard" /usr/local/bin/edge-guard
+    chmod +x /usr/local/bin/edge-guard "${INSTALL_DIR}/app/service.py" "${INSTALL_DIR}/app/cli_helper.py"
+    echo -e "${GREEN}Updated successfully.${NC}"
+    prompt_restart
+}
+
+run_uninstall() {
+    read -rp "Remove Edge-Guard service and binaries? Recordings in ${DATA_DIR} can be kept. [y/N]: " ans
+    if [[ ! "${ans}" =~ ^[Yy]$ ]]; then
+        return
+    fi
+    systemctl stop "${SERVICE_NAME}" 2>/dev/null || true
+    systemctl disable "${SERVICE_NAME}" 2>/dev/null || true
+    rm -f "/etc/systemd/system/${SERVICE_NAME}.service" /usr/local/bin/edge-guard
+    systemctl daemon-reload 2>/dev/null || true
+    rm -rf "${INSTALL_DIR}"
+    read -rp "Also delete ${CONFIG_FILE} and recordings in ${DATA_DIR}? [y/N]: " ans2
+    if [[ "${ans2}" =~ ^[Yy]$ ]]; then
+        rm -rf /etc/edge-guard "${DATA_DIR}"
+    fi
+    echo -e "${GREEN}Edge-Guard uninstalled.${NC}"
+    exit 0
+}
+
+if [[ $# -gt 0 ]]; then
+    case "$1" in
+        start)     systemctl start "${SERVICE_NAME}" && echo "Started." ;;
+        stop)      systemctl stop "${SERVICE_NAME}" && echo "Stopped." ;;
+        restart)   systemctl restart "${SERVICE_NAME}" && echo "Restarted." ;;
+        status)    systemctl status "${SERVICE_NAME}" --no-pager ;;
+        logs)      journalctl -u "${SERVICE_NAME}" -f ;;
+        toggle)    cfg_toggle "$2" ;;
+        set-model) cfg_set model.weights "$2" str && echo "Weights updated to $2" ;;
+        summary)   "${PYTHON_BIN}" "${HELPER}" summary "${CONFIG_FILE}" ;;
+        *)         echo "Usage: edge-guard [start|stop|restart|status|logs|toggle <key>|set-model <path>|summary]" ;;
+    esac
+    exit 0
+fi
+
+while true; do
+    clear 2>/dev/null || true
+    echo -e "${BLUE}================================================================${NC}"
+    echo -e "${BOLD}   Edge-Guard | Edge Human Detection Surveillance Manager${NC}"
+    echo -e "${BLUE}================================================================${NC}"
+    echo -e " Service Status : $(service_state)   |   Boot Auto-Start : $(boot_state)"
+    echo -e " Camera Source  : ${CYAN}$(cfg_get camera.source)${NC}"
+    echo -e " Model Weights  : ${CYAN}$(cfg_get model.weights)${NC} ($(cfg_get model.backend))"
+    echo -e " Recording Mode : ${YELLOW}$(cfg_get recording.mode)${NC} (Enabled: $(cfg_get recording.enabled)) | Web UI: $(cfg_get web_ui.enabled)"
+    echo -e "${BLUE}----------------------------------------------------------------${NC}"
+    echo -e "  ${GREEN}1.${NC} Start Service                 ${GREEN}8.${NC} Toggle Features ON / OFF"
+    echo -e "  ${GREEN}2.${NC} Stop Service                  ${GREEN}9.${NC} Configure Alert Channels"
+    echo -e "  ${GREEN}3.${NC} Restart Service              ${GREEN}10.${NC} Configure Recording & Disk"
+    echo -e "  ${GREEN}4.${NC} Service Status               ${GREEN}11.${NC} Configure Filters & Schedule"
+    echo -e "  ${GREEN}5.${NC} Live Service Logs            ${GREEN}12.${NC} Test Run on Local Video"
+    echo -e "  ${GREEN}6.${NC} Configure Camera / DVR       ${GREEN}13.${NC} Toggle Boot Auto-Start"
+    echo -e "  ${GREEN}7.${NC} Change Model Weights/Format  ${GREEN}14.${NC} Edit Raw config.yaml"
+    echo -e "                                   ${GREEN}15.${NC} Update / Uninstall"
+    echo -e "  ${RED}0.${NC} Exit"
+    echo -e "${BLUE}================================================================${NC}"
+    read -rp "Enter choice [0-15]: " choice
+
+    case "${choice}" in
+        1) systemctl start "${SERVICE_NAME}" && echo -e "${GREEN}Started.${NC}" ;;
+        2) systemctl stop "${SERVICE_NAME}" && echo -e "${YELLOW}Stopped.${NC}" ;;
+        3) systemctl restart "${SERVICE_NAME}" && echo -e "${GREEN}Restarted.${NC}" ;;
+        4) systemctl status "${SERVICE_NAME}" --no-pager || true ;;
+        5) journalctl -u "${SERVICE_NAME}" -n 50 -f || true ;;
+        6) menu_camera ;;
+        7) menu_model ;;
+        8) menu_toggles ;;
+        9) menu_alerts ;;
+        10) menu_recording ;;
+        11) menu_filtering ;;
+        12)
+            read -rp "Path to test video file: " vfile
+            read -rp "Max frames [150]: " mfr
+            "${PYTHON_BIN}" "${SERVICE_PY}" --config "${CONFIG_FILE}" --test-video "${vfile}" --max-frames "${mfr:-150}" --dry-run
+            ;;
+        13)
+            if systemctl is-enabled --quiet "${SERVICE_NAME}" 2>/dev/null; then
+                systemctl disable "${SERVICE_NAME}"
+                echo -e "${YELLOW}Boot auto-start DISABLED.${NC}"
+            else
+                systemctl enable "${SERVICE_NAME}"
+                echo -e "${GREEN}Boot auto-start ENABLED.${NC}"
+            fi
+            ;;
+        14) "${EDITOR:-nano}" "${CONFIG_FILE}" && prompt_restart ;;
+        15)
+            echo "1. Update Edge-Guard from GitHub"
+            echo "2. Uninstall Edge-Guard"
+            read -rp "Select [1-2]: " uu
+            [[ "${uu}" == "1" ]] && run_update
+            [[ "${uu}" == "2" ]] && run_uninstall
+            ;;
+        0) exit 0 ;;
+        *) echo -e "${RED}Invalid option.${NC}" ;;
+    esac
+    echo ""
+    read -rp "Press Enter to continue..." _
+done

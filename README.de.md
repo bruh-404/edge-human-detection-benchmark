@@ -74,7 +74,22 @@ edge-human-detection-benchmark/
 │   └── predictions/                       # Gespeicherte Rohvorhersagen im COCO-JSON-Format
 ├── scripts/                               # Python-Skripte für Evaluation, Benchmark & Diagramme
 ├── figures/                               # Alle Publikationsgrafiken (300 DPI PDF & PNG)
-└── samples/                               # Qualitative Vergleiche & FP-Visuelle Audits
+├── samples/                               # Qualitative Vergleiche & FP-Visuelle Audits
+├── deploy/                                # Praxisfertiger Edge-Guard-Dienst, CLI-Menü & Installer
+│   ├── install.sh                         # Ein-Klick-Installer (Ubuntu / Debian / RPi OS / Jetson)
+│   ├── edge-guard                         # Interaktives Terminal-Verwaltungsmenü
+│   ├── edge-guard.service                 # Systemd-Dienst für automatischen Neustart nach Stromausfall
+│   ├── config.yaml                        # Modulare Konfiguration mit Schaltern für jede Funktion
+│   ├── service.py                         # Hauptdienst für RTSP-/USB-Inferenz & Ereignissteuerung
+│   ├── detectors.py                       # Multi-Format-Backend (.pt, .engine, OpenVINO, ONNX, TFLite, NCNN)
+│   ├── recorder.py                        # Ereignis- (Vor-/Nachlaufpuffer) & Daueraufnahme + Speicherlimit
+│   ├── notifier.py                        # Asynchrone Alarme (Telegram, Webhook, MQTT, GPIO, CSV/SQLite)
+│   ├── web_ui.py                          # Optionales lokales LAN-Web-Dashboard ohne Cloud
+│   └── requirements-deploy.txt            # Schlanke Deployment-Abhängigkeiten
+└── docs/                                  # Technische Praxishandbücher in 3 Sprachen (PDF & Word)
+    ├── Edge_Guard_Technician_Manual_DE.pdf / .docx
+    ├── Edge_Guard_Technician_Manual_EN.pdf / .docx
+    └── Edge_Guard_Technician_Manual_FA.pdf / .docx
 ```
 
 ---
@@ -256,7 +271,47 @@ pip install -r requirements.txt
 
 ---
 
-## 11. Zitierung & Lizenz
+## 11. Produktiver Edge-Deployment-Dienst (`edge-guard`)
+
+Für den direkten Praxiseinsatz an bestehenden CCTV-/DVR-Anlagen enthält das Verzeichnis **`deploy/`** einen modularen, stromausfallsicheren Edge-Dienst für **Ubuntu, Debian, Raspberry Pi OS und NVIDIA Jetson Linux**.
+
+* **Jede Funktion einzeln schaltbar:** Umschaltung zwischen ereignisgesteuerter Aufnahme (`event_only` mit Vor-/Nachlaufpuffer im RAM) und regulärer Daueraufnahme (`continuous`), automatischer Speicherbereinigung, Mehrfach-Frame-Bestätigung, Motion Gate, ROI-Zone, Zeitplan, Privatsphäre-Masken, Telegram-/Webhook-/MQTT-/GPIO-Alarmen sowie optionalem LAN-Web-Dashboard.
+* **Eigene & künftige Modellgewichte:** Unterstützt `.pt`, `.engine` (TensorRT FP16), `OpenVINO` (`*_openvino_model` / `.xml`), `.onnx`, `.tflite`, `.torchscript` und `NCNN` mit automatischer Backend-Erkennung (`backend: auto`).
+* **Stromausfall-Sicherheit:** Automatischer Neustart per `systemd` (`Restart=always`) inkl. selbstständiger RTSP-Wiederverbindung.
+
+### Ein-Klick-Installation (Ubuntu / Debian / Raspberry Pi OS / Jetson)
+
+```bash
+sudo bash -c "$(curl -Ls https://raw.githubusercontent.com/bruh-404/edge-human-detection-benchmark/main/deploy/install.sh)"
+```
+
+Nach der Installation öffnet der folgende Befehl das interaktive Steuerungsmenü:
+
+```bash
+sudo edge-guard
+```
+
+### Kurzübersicht manuelle Installation
+
+```bash
+sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip git curl ffmpeg libglib2.0-0 libgl1
+git clone https://github.com/bruh-404/edge-human-detection-benchmark.git && cd edge-human-detection-benchmark/deploy
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements-deploy.txt
+python3 service.py --config config.yaml
+```
+
+### Vollständige technische Handbücher (3 Sprachen, PDF & Word)
+
+Ausführliche Schritt-für-Schritt-Anleitungen zu Hardware-Verkabelung, DVR/NVR-RTSP-Adressen, GPIO-Relais, manueller Einrichtung, TensorRT-/OpenVINO-Export, `config.yaml`-Referenz und Fehlerbehebung:
+
+* **Deutsch:** [PDF-Handbuch (DE)](docs/Edge_Guard_Technician_Manual_DE.pdf) | [Word DOCX (DE)](docs/Edge_Guard_Technician_Manual_DE.docx)
+* **English:** [PDF Manual (EN)](docs/Edge_Guard_Technician_Manual_EN.pdf) | [Word DOCX (EN)](docs/Edge_Guard_Technician_Manual_EN.docx)
+* **Persisch (فارسی):** [PDF-Handbuch (FA)](docs/Edge_Guard_Technician_Manual_FA.pdf) | [Word DOCX (FA)](docs/Edge_Guard_Technician_Manual_FA.docx)
+
+---
+
+## 12. Zitierung & Lizenz
 
 ```bibtex
 @misc{rezaeinour2026edgehumandetection,

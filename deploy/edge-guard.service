@@ -1,0 +1,16 @@
+[Unit]
+Description=Edge-Guard Real-Time Human Detection Surveillance Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/edge-guard/app
+ExecStart=/opt/edge-guard/venv/bin/python3 /opt/edge-guard/app/service.py --config /etc/edge-guard/config.yaml
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
