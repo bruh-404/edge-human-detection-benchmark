@@ -8,3 +8,6 @@ dataset/labels/
 *.zip
 *.rar
 *.7z
+
+~$*.docx
+
