@@ -21,6 +21,10 @@ Conventional closed-circuit television (CCTV) systems primarily record video for
 
 This repository provides the reproducible benchmark suite, trained single-class (`person`) weights, COCO pretrained baselines, surveillance dataset release, comprehensive Excel/CSV tables, evaluation and plotting scripts, and 300 DPI publication figures comparing **five successive lightweight YOLO generations** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) against **`SSD-MobileNetV2`** across **10 deployment formats** on **NVIDIA Jetson Nano 2GB** and **Raspberry Pi 4B (4GB)**.
 
+<p align="center">
+  <img src="figures/fig_retrofit_arch_en.png" alt="Conceptual Edge AI Retrofit Architecture for Legacy CCTV" width="94%"/>
+</p>
+
 ### Authors
 * **Saeed Rezaei Nour**: M.Sc. Student in Artificial Intelligence, School of Computer Engineering, University of Tehran
 * **Amirhossein Eslami**: B.Sc. in Computer Engineering, Faculty of Technical & Engineering of Miyaneh, University of Tabriz

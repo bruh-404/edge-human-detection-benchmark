@@ -21,6 +21,10 @@ Herkömmliche Videoüberwachungssysteme (CCTV) zeichnen Videodaten meist ledigli
 
 Dieses Repository stellt die vollständig reproduzierbare Benchmark-Suite, feinabgestimmte Einklassen-Gewichte (`person`), vortrainierte COCO-Basismodelle, den vollständigen Überwachungsdatensatz (über GitHub Releases), umfassende Excel- und CSV-Auswertungen, Python-Skripte zur Evaluation und Visualisierung sowie druckfertige Abbildungen (300 DPI) bereit. Verglichen werden **fünf aufeinanderfolgende kompakte YOLO-Generationen** (`YOLOv5n`, `YOLOv8n`, `YOLOv9t`, `YOLOv10n`, `YOLO11n`) und **`SSD-MobileNetV2`** in **10 Deployment-Formaten** auf **NVIDIA Jetson Nano 2GB** und **Raspberry Pi 4B (4GB)**.
 
+<p align="center">
+  <img src="figures/fig_retrofit_arch_en.png" alt="Konzeptionelle Edge-AI-Nachrüstarchitektur für bestehende CCTV-Systeme" width="94%"/>
+</p>
+
 ### Autoren
 * **Saeed Rezaei Nour**: M.Sc.-Student für Künstliche Intelligenz, Fakultät für Informatik, Universität Teheran
 * **Amirhossein Eslami**: B.Sc. in Informatik, Technische und Ingenieurwissenschaftliche Fakultät Miyaneh, Universität Täbris
